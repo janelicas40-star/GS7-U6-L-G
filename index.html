@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 6 • Word Form Learning Arcade</title>
+<style>
+:root{--ink:#162b3d;--muted:#546b7c;--line:#dce7eb;--paper:#fff;--bg:#f3f8f8;--navy:#173e45;--teal:#087d75;--mint:#d9f1ea;--amber:#a45c08;--noun:#2259b4;--verb:#087548;--adj:#a05b05;--adv:#8535a9;--suffix:#d84f78;--success:#087c56;--danger:#c14243;--shadow:0 8px 25px #25444a0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f3b65e;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}
+header{background:var(--navy);color:#fff;padding:25px max(20px,calc((100% - 1200px)/2));padding-bottom:20px}header .eyebrow{font-size:12px;letter-spacing:.12em;font-weight:700;color:#b7ddd6;text-transform:uppercase}h1{font-size:clamp(27px,4vw,39px);line-height:1.1;margin:8px 0}header p{color:#c8e0de;margin:5px 0 18px;font-size:15px}.headrow{display:flex;align-items:end;justify-content:space-between;gap:20px}.unit-label{background:#ffffff12;border:1px solid #ffffff30;border-radius:10px;padding:7px 12px;font-size:13px;white-space:nowrap;color:#c6e9e0}
+.tabs{display:flex;gap:9px;flex-wrap:wrap}.tab{background:#fff1;color:#d5edea;border:1px solid #ffffff30;border-radius:9px;padding:12px 17px;font-weight:700;display:flex;gap:9px;align-items:center}.tab[aria-selected=true]{background:#fff;color:var(--navy);border-color:#fff}.tab .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#ffffff1a;border-radius:7px;font-size:12px}.tab[aria-selected=true] .num{background:var(--mint);color:var(--teal)}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 40px}.topline{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.topline h2{margin:0;font-size:25px;letter-spacing:-.03em}.topline p{margin:3px 0;color:var(--muted);font-size:14px}.seg{background:#e6efef;border-radius:10px;padding:4px;display:flex;gap:3px;flex-shrink:0}.seg button{border:0;background:transparent;color:#43616b;font-weight:700;padding:9px 16px;border-radius:7px}.seg button.active{background:white;color:var(--teal);box-shadow:0 1px 4px #163e4530}.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:15px}.search{min-width:180px;flex:1;border:1px solid var(--line);background:#fff;padding:11px 14px;border-radius:9px;color:var(--ink)}.select{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 12px}.count{color:var(--muted);font-weight:600;font-size:13px;margin-left:auto}.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;font-size:12px;color:var(--muted)}.legend span{font-weight:700}.noun{color:var(--noun)}.verb{color:var(--verb)}.adj{color:var(--adj)}.adv{color:var(--adv)}.phrase{color:var(--teal)}.suffix{color:var(--suffix);font-weight:800}.pos{font-size:12px;display:inline-block;padding:3px 7px;border-radius:6px;font-weight:800;background:#eaf0f4;vertical-align:middle;white-space:nowrap}.pos.noun{background:#e6efff}.pos.verb{background:#def3e8}.pos.adj{background:#fff2d8}.pos.adv{background:#f4e8fb}.pos.phrase{background:#dcf2ee}.family-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:15px;align-items:start}.family{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}.family summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#e9f3f1;padding:13px 15px;font-weight:800}.family summary::-webkit-details-marker{display:none}.family summary small{color:#486b6b;font-size:12px;font-weight:600;text-align:right}.family summary:after{content:"⌄";font-size:18px;color:var(--teal)}.family:not([open]) summary:after{content:"›"}.wordrow{padding:13px 15px;border-top:1px solid #edf2f2;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.wordrow strong{font-size:18px;letter-spacing:-.02em}.ipa{font-size:14px;color:var(--muted);font-family:"Segoe UI",Arial,sans-serif;margin-top:2px}.meaning{color:#315f5b;font-size:14px;margin-top:3px}.example{font-size:13px;color:var(--muted);margin-top:7px}.sound{border:1px solid #cde3e5;background:#f0f8f8;color:var(--teal);font-weight:750;border-radius:8px;white-space:nowrap;padding:7px 10px;font-size:12px;min-height:36px}.sound:hover{background:#d9f0ed}.ext{font-size:10px;color:#6c7581;font-weight:700;vertical-align:middle;margin-left:4px}.btn{border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:11px 16px;font-weight:750;min-height:44px}.btn:hover{background:#edf5f3}.primary{background:var(--teal);border-color:var(--teal);color:#fff}.primary:hover{background:#086d65}.subtle{color:var(--teal)}.mini{min-height:36px;padding:7px 11px;font-size:13px}.note{padding:12px 15px;background:#e9f3f1;border-radius:9px;margin:12px 0 16px;color:#365b5a;font-size:14px}.coll-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:13px}.coll-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:var(--shadow)}.coll-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.coll-card h3{font-size:17px;margin:0 0 3px;color:var(--teal)}.prep{color:#b05b08;background:#fff0d9;border-radius:4px;padding:0 3px;font-weight:800}.coll-card .example{margin-top:9px;border-top:1px solid #edf2f2;padding-top:9px}.category{font-size:11px;font-weight:700;color:#677f83;margin-bottom:6px}.flash-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:17px;align-items:start}.flash-panel{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.flashbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;background:#edf5f3;color:#335c5d;font-size:13px;font-weight:700}.progress{height:5px;background:#dcece8}.progress>div{height:100%;background:var(--teal);transition:width .2s}.flashinner{padding:clamp(18px,4vw,32px)}.flashhero{text-align:center;padding:9px 0 17px}.flashhero .prompt{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}.bigword{font-size:clamp(34px,6vw,60px);font-weight:850;letter-spacing:-.045em;line-height:1.15;margin:9px 0 7px;overflow-wrap:anywhere}.flashhero .ipa{font-size:18px;margin-top:7px}.flashhero .meaning{font-size:16px}.flashhero .sound{margin-top:11px}.target-title{font-size:16px;margin:0 0 5px;font-weight:800}.guide{color:var(--muted);font-size:13px;margin:0 0 12px}.targets{display:grid;gap:8px}.target{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#fbfdfd;min-height:60px}.target-left{min-width:0}.target .answer{font-size:18px;font-weight:800}.target .hint{color:var(--suffix);font-weight:800;font-size:17px;text-align:right;background:#fff0f4;padding:5px 9px;border-radius:7px;white-space:nowrap}.target .targetmean{font-size:13px;color:var(--muted);margin-top:3px}.target .revealbtn{margin-left:auto;flex-shrink:0}.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 18px}.actions .group{display:flex;gap:7px;flex-wrap:wrap}.sidebar{border:1px solid var(--line);border-radius:13px;background:white;padding:17px;box-shadow:var(--shadow)}.sidebar h3{margin:0 0 10px;font-size:15px}.stat{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf2f2;padding:9px 0;color:var(--muted);font-size:13px}.stat strong{font-size:16px;color:var(--ink)}.sidebtns{display:grid;gap:8px;margin-top:15px}.sidehelp{font-size:12px;color:var(--muted);margin:12px 0 0}.blank{display:inline-block;border-bottom:3px solid #e0a357;min-width:65px;color:#9a570d;text-align:center}.sentence{background:#f2f7f6;border:1px solid #e3eeeb;padding:17px;border-radius:10px;font-size:clamp(17px,2.4vw,23px);font-weight:650;margin-bottom:16px}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{border:1px solid var(--line);background:#fff;border-radius:9px;padding:15px 14px;text-align:left;font-size:18px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:10px}.option:hover:not(:disabled){background:#eff6f5;border-color:#82c6b7}.option .letter{padding:3px 8px;background:#edf3f4;border-radius:6px;color:#547279;font-size:12px}.option.correct{border-color:#6dc6a5;background:#e4f7ef;color:var(--success);opacity:1}.option.wrong{border-color:#e7a3a4;background:#fff0ee;color:var(--danger);opacity:1}.option:disabled{opacity:1;cursor:default}.option:disabled:not(.correct):not(.wrong){opacity:.58}.feedback{margin-top:13px;padding:13px 14px;border-radius:9px;border:1px solid #cfe8df;background:#edf9f4;color:#1b5c49}.feedback.wrong{background:#fff7ed;border-color:#f6dfc2;color:#81471c}.feedback .sound{margin-top:7px}.empty{padding:25px;background:white;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-align:center}.done{text-align:center;padding:35px 10px}.done h3{font-size:29px;margin:0}.done p{color:var(--muted)}.footer{color:#668085;font-size:12px;text-align:center;margin-top:24px}.hidden{display:none!important}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#173e45;color:white;padding:11px 16px;border-radius:9px;box-shadow:0 3px 12px #0003;z-index:20;font-size:14px;max-width:90vw}.key{font-size:11px;background:#e8eef0;padding:2px 5px;border-radius:4px;color:#46606b}.tag{font-size:11px;font-weight:750;color:#547279;background:#edf3f4;border-radius:5px;padding:3px 7px}.filter-note{font-size:12px;color:var(--muted)}
+@media(max-width:850px){.flash-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sidebar h3,.sidehelp{grid-column:1/-1}.sidebtns{grid-column:1/-1;grid-template-columns:1fr 1fr}.headrow{align-items:start}.unit-label{display:none}}
+@media(max-width:540px){header{padding:18px 14px 13px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.tab{font-size:13px;padding:9px 7px;gap:4px;justify-content:center}.tab .num{width:20px;height:20px}main{padding:17px 12px 30px}.topline h2{font-size:22px}.seg{width:100%}.seg button{flex:1}.family-grid,.coll-grid{grid-template-columns:1fr}.tools .search{min-width:100%;flex:auto}.count{margin:0}.actions{padding:12px}.actions .btn{padding:10px;font-size:14px}.target{flex-wrap:wrap}.target .hint{font-size:15px}.flashbar{padding:10px 12px}.options{gap:7px}.option{padding:12px;font-size:16px}.sidebar{padding:13px}.wordrow strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* One fixed base word per family. Side-by-side on classroom screens. */
+.family-flash{grid-template-columns:minmax(0,1fr)}
+.family-flash-grid{display:grid;grid-template-columns:minmax(235px,.8fr) minmax(0,1.35fr);gap:22px;align-items:start}
+.root-card{min-width:0;align-self:stretch;background:#eef7f4;border:1px solid #d7e9e3;border-radius:14px;padding:28px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.root-card .prompt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#496c6b}
+.root-card .bigword{font-size:clamp(29px,4.4vw,54px);margin:7px 0 3px;line-height:1.15;max-width:100%;overflow-wrap:anywhere}
+.root-card .ipa{font-size:18px;margin:6px 0 4px}
+.root-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:10px}
+.root-meaning{width:100%;border-top:1px solid #cce1da;margin-top:12px;padding-top:12px}
+.root-meaning .meaning{font-size:17px;font-weight:650}
+.root-meaning .example{font-size:14px}
+.forms-card{min-width:0}
+.forms-card .target{min-height:62px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center}
+.forms-card .target:has(.answer){grid-template-columns:minmax(0,1fr) auto}
+.forms-card .target-left{overflow-wrap:anywhere}
+.target-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.forms-card .target .hint{font-size:17px;padding:5px 10px}
+.forms-card .pos{font-size:13px}
+.noun-note{font-size:11px;font-weight:700}
+.family-flash .sidebar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center}
+.family-flash .sidebar h3,.family-flash .sidehelp,.family-flash .sidebtns{grid-column:1/-1}
+.family-flash .sidebtns{display:flex;flex-wrap:wrap;margin-top:0}
+.family-flash .sidehelp{margin:0}
+@media(max-width:700px){
+ .family-flash-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .root-card{padding:18px 14px}
+ .root-card .bigword{font-size:clamp(34px,9vw,49px)}
+ .forms-card .target{gap:6px}
+ .forms-card .target .hint{font-size:15px;padding:4px 7px}
+}
+@media(max-width:420px){
+ .forms-card .target .pos{font-size:12px}
+ .forms-card .target .noun-note{font-size:10px}
+ .forms-card .target .mini{padding:7px 9px}
+}
+
+
+/* Interactive practice worksheets */
+.practice-picker{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.practice-exercise{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;color:var(--ink);display:grid;gap:3px;box-shadow:var(--shadow)}
+.practice-exercise strong{font-size:16px}.practice-exercise span{font-size:12px;color:var(--muted)}
+.practice-exercise.selected{border:2px solid var(--teal);padding:14px 16px;background:#e9f6f1;color:#096b61}
+.practice-heading{margin:0 0 14px}.practice-heading h3{margin:0;font-size:20px}.practice-heading p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.practice-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:17px;align-items:start}
+.practice-question{font-size:clamp(21px,3vw,31px);line-height:1.4;font-weight:750;margin:0 0 20px;overflow-wrap:anywhere}
+.practice-options .option{font-size:clamp(17px,2.7vw,24px);min-height:64px;overflow-wrap:anywhere}
+.practice-options .option>span:nth-child(2){min-width:0}
+.practice-options.two-options .option{justify-content:center;min-height:69px}
+.practice-options .option .letter{flex-shrink:0}
+.practice-why{margin:7px 0 10px;font-size:14px}
+.practice-compare{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.practice-word-row{display:flex;align-items:center;justify-content:space-between;gap:7px;background:white;border:1px solid #dce7e4;padding:9px;border-radius:8px;flex-wrap:wrap;min-width:0}
+.practice-word-row>div{min-width:0;overflow-wrap:anywhere}
+.practice-word-row.odd-word{border-color:#60b89d;background:#f0faf6}
+.practice-word-row .ipa,.practice-word-row .meaning{font-size:12px}
+.stress-mark{font-size:11px;font-weight:800;padding:3px 6px;border-radius:5px;background:#fce8ee;color:#aa3259;white-space:nowrap}
+.practice-rule{margin-top:8px}.practice-rule .meaning{font-size:14px}
+.practice-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.practice-jump{border:1px solid #dce7eb;background:#fff;border-radius:7px;min-height:39px;font-weight:750;color:var(--ink)}
+.practice-jump.current{outline:2px solid var(--teal);outline-offset:2px}
+.practice-jump.is-correct{background:#e1f6eb;border-color:#94cfad;color:#087548}
+.practice-jump.is-wrong{background:#ffeded;border-color:#e9b5b5;color:#a62b35}
+.practice-summary{display:flex;gap:14px;justify-content:center;margin-bottom:16px;font-weight:700;color:var(--muted)}
+@media(max-width:850px){.practice-layout{grid-template-columns:1fr}.practice-sidebar{display:block}.practice-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:540px){.practice-picker{gap:8px}.practice-exercise{padding:11px}.practice-exercise.selected{padding:10px}.practice-exercise strong{font-size:14px}.practice-options .option{min-height:58px;padding:10px;gap:6px}.practice-compare{grid-template-columns:1fr}.practice-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.seg button{padding:9px 6px;font-size:12px;white-space:nowrap}.practice-heading h3{font-size:18px}}
+
+
+/* Unit 6 · Lucky Score Arcade 9.0 */
+.tabs.u6-activity-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.u6-topic-tabs,.u6-reward-nav{display:flex;align-items:center;gap:9px;flex-wrap:nowrap}
+.u6-reward-nav{flex:0 0 auto}
+.u6-games-menu{position:relative}
+.u6-games-trigger,#u6-reward-launch{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-height:50px;padding:11px 15px;border-radius:9px;color:#fff;border:1px solid #ffffff44;font-weight:750;font-size:15px;cursor:pointer;list-style:none}
+.u6-games-trigger{background:#ffffff12;color:#d5edea}.u6-games-trigger::-webkit-details-marker{display:none}
+.u6-games-trigger:focus-visible{outline:3px solid #f3b65e;outline-offset:3px}
+#u6-reward-launch{background:linear-gradient(125deg,#6944d6,#315fc3);box-shadow:0 3px 10px #142a513b;border-color:#ffffff50}
+#u6-reward-launch:hover{filter:brightness(1.15)}
+.u6-games-menu[open] .u6-games-trigger{background:#fff;color:#173e45}
+.u6-game-options{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:225px;padding:7px;background:#fff;color:var(--ink);border:1px solid #d6e4e4;border-radius:12px;box-shadow:0 12px 34px #173e4533;display:grid;gap:3px}
+.u6-game-options button{display:flex;align-items:center;gap:9px;background:#fff;color:#1f3d46;border:0;text-align:left;border-radius:7px;padding:9px 10px;font-weight:650;font-size:14px}
+.u6-game-options button:hover,.u6-game-options button:focus-visible{background:#eaf4f1}
+.u6-game-options button span{font-size:20px;width:24px;text-align:center}
+#u6-reward-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;border:1px solid #d5deef;border-radius:19px;width:min(1100px,calc(100% - 20px));max-width:none;height:min(880px,calc(100% - 20px));max-height:none;background:#f7f9fc;color:#1c2943;box-shadow:0 24px 85px #09132566;overflow:hidden;z-index:2147483000}
+#u6-reward-dialog:not([open]){display:none!important}
+#u6-reward-dialog::backdrop{background:#102c38b8;backdrop-filter:blur(3px)}
+#u6-reward-dialog .u6-dialog-layout{height:100%;display:flex;flex-direction:column;min-height:0}
+#u6-reward-dialog .u6-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#173e45;color:#fff;padding:12px 18px;flex:none}
+#u6-reward-dialog h2{margin:0;color:#fff;font-size:20px;line-height:1.3;font-weight:750}
+#u6-reward-dialog .u6-arcade-caption{font-size:12px;color:#d0e9e6;margin-top:2px}
+#u6-reward-close{color:#fff;background:#315960;border:1px solid #83a8a8;border-radius:9px;padding:8px 12px;white-space:nowrap;font-size:13px;font-weight:700}
+#u6-reward-close:hover:not(:disabled){background:#427078}
+#u6-reward-close[disabled]{opacity:.6;cursor:wait}
+#u6-reward-frame{display:block;flex:1 1 0%;width:100%;min-height:0;border:0;background:#f7f9fc}
+@media(max-width:700px){.u6-topic-tabs{flex:1 1 100%}.u6-topic-tabs .tab{flex:1;justify-content:center}.u6-reward-nav{flex:1 1 100%}.u6-games-trigger,#u6-reward-launch{min-height:42px;padding:8px 12px;font-size:14px}#u6-reward-launch{flex:1}.u6-games-menu{flex:0 0 auto}.u6-game-options{max-width:calc(100vw - 28px)}}
+@media(max-width:520px){#u6-reward-dialog{width:calc(100% - 8px);height:calc(100% - 8px);border-radius:12px}#u6-reward-dialog .u6-dialog-header{padding:10px;gap:6px}#u6-reward-dialog h2{font-size:15px}#u6-reward-dialog .u6-arcade-caption{font-size:10px}#u6-reward-close{font-size:12px;padding:7px 8px}}
+@media print{.u6-reward-nav,#u6-reward-dialog{display:none!important}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="headrow"><div><div class="eyebrow">GLOBAL SUCCESS 7 · UNIT 6</div><h1>Word Form Learning Arcade</h1><p>A Visit to a School · Learn, say it, remember it.</p></div><div class="unit-label">English • Grade 7</div></div>
+  <nav class="tabs u6-activity-nav" aria-label="Learning and reward activities">
+    <div class="u6-topic-tabs" role="tablist" aria-label="Learning topics">
+    <button class="tab" id="tab-family" role="tab" aria-selected="true" aria-controls="mainview" data-tab="family"><span class="num">1</span> Word Families</button>
+    <button class="tab" id="tab-coll" role="tab" aria-selected="false" aria-controls="mainview" data-tab="coll"><span class="num">2</span> Collocations</button>
+    </div>
+    <div class="u6-reward-nav">
+      <details id="u6-games-menu" class="u6-games-menu">
+        <summary class="u6-games-trigger">Games <span aria-hidden="true">▾</span></summary>
+        <div class="u6-game-options" aria-label="Choose a reward game"><button type="button" data-u6-reward-game="ball"><span aria-hidden="true">🏓</span> Ball Drop</button><button type="button" data-u6-reward-game="box"><span aria-hidden="true">🎁</span> Mystery Boxes</button><button type="button" data-u6-reward-game="wheel"><span aria-hidden="true">🎡</span> Lucky Wheel</button><button type="button" data-u6-reward-game="treasure"><span aria-hidden="true">🏝️</span> Treasure Hunt</button><button type="button" data-u6-reward-game="shot"><span aria-hidden="true">🏀</span> Lucky Shot</button><button type="button" data-u6-reward-game="dice"><span aria-hidden="true">🎲</span> Lucky Dice</button><button type="button" data-u6-reward-game="mine"><span aria-hidden="true">💣</span> Minefield</button></div>
+      </details>
+      <button type="button" id="u6-reward-launch" aria-haspopup="dialog" aria-controls="u6-reward-dialog">🕹️ Reward Arcade</button>
+    </div>
+  </nav>
+</header>
+<main id="mainview" role="tabpanel" tabindex="0" aria-labelledby="tab-family">
+  <div class="topline"><div><h2 id="section-title"></h2><p id="section-desc"></p></div><div class="seg" aria-label="Learning mode"><button data-mode="learn" class="active">📚 Learn</button><button data-mode="flash">⚡ Flashcards</button><button data-mode="practice">✍ Practice</button></div></div>
+  <div id="content"></div>
+  <p class="footer">Unit 6 · American English pronunciation · US voice availability depends on your device.</p>
+</main>
+<div id="toast" class="hidden" role="status"></div>
+<script>
+"use strict";
+// [word, POS, American IPA, Vietnamese meaning, suffix cue, original example, extra]
+const families=[
+{root:"EDUCATE",meaning:"giáo dục",words:[
+["educate","verb","/ˈedʒəkeɪt/","giáo dục, đào tạo","-ate","Schools educate young people."],
+["education","noun","/ˌedʒəˈkeɪʃən/","nền giáo dục","-tion","Education helps us build a better future."],
+["educational","adj","/ˌedʒəˈkeɪʃənəl/","mang tính giáo dục","-al","We watched an educational video."],
+["educator","noun","/ˈedʒəkeɪtər/","nhà giáo dục","-or","An educator helps students learn."],
+["educated","adj","/ˈedʒəkeɪtɪd/","có học thức, được giáo dục","-ed","Education helps people become educated.",true]]},
+{root:"CELEBRATE",meaning:"kỷ niệm",words:[
+["celebrate","verb","/ˈseləbreɪt/","kỷ niệm, tổ chức lễ","-ate","We celebrate our school's anniversary."],
+["celebration","noun","/ˌseləˈbreɪʃən/","lễ kỷ niệm, sự ăn mừng","-tion","The celebration takes place on Friday."]]},
+{root:"EQUIP",meaning:"trang bị",words:[
+["equip","verb","/ɪˈkwɪp/","trang bị","(base form)","The school will equip the lab with new tools."],
+["equipment","noun","/ɪˈkwɪpmənt/","thiết bị (không đếm được)","-ment","The gym has new sports equipment."],
+["well-equipped","adj","/ˌwel ɪˈkwɪpt/","được trang bị đầy đủ","well- … -ed","Our school has a well-equipped library."]]},
+{root:"EXAMINE",meaning:"kiểm tra, thi cử",words:[
+["examine","verb","/ɪɡˈzæmɪn/","kiểm tra, khảo sát","-ine","Students examine leaves in science class."],
+["exam","noun","/ɪɡˈzæm/","kỳ thi, bài kiểm tra","(short form)","I have an English exam tomorrow."],
+["examination","noun","/ɪɡˌzæmɪˈneɪʃən/","kỳ thi, sự kiểm tra","-ation","The entrance examination is in June."],
+["examiner","noun","/ɪɡˈzæmɪnər/","giám khảo","-er","The examiner asks three questions."]]},
+{root:"ENTER",meaning:"đi vào, gia nhập",words:[
+["enter","verb","/ˈentər/","đi vào, tham gia","(base form)","Please enter the classroom quietly."],
+["entrance","noun","/ˈentrəns/","lối vào, sự vào học","-ance","We met at the school entrance."]]},
+{root:"FAME",meaning:"danh tiếng",words:[
+["fame","noun","/feɪm/","danh tiếng, sự nổi tiếng","(base form)","The school gained fame for its excellent students."],
+["famous","adj","/ˈfeɪməs/","nổi tiếng","-ous","Our town is famous for its old school."],
+["famously","adv","/ˈfeɪməsli/","một cách nổi tiếng; ai cũng biết là","-ly","The school is famously welcoming.",true]]},
+{root:"GIFT",meaning:"tài năng, món quà",words:[
+["gift","noun","/ɡɪft/","món quà, năng khiếu","(base form)","She has a gift for music."],
+["gifted","adj","/ˈɡɪftɪd/","có năng khiếu, xuất sắc","-ed","He is a gifted student."]]},
+{root:"HISTORY",meaning:"lịch sử",words:[
+["history","noun","/ˈhɪstəri/","lịch sử","-y","We study Vietnamese history."],
+["historic","adj","/hɪˈstɔːrɪk/","quan trọng trong lịch sử","-ic","It was a historic event for our school."],
+["historical","adj","/hɪˈstɔːrɪkəl/","thuộc về lịch sử","-ical","We read a historical book."],
+["historian","noun","/hɪˈstɔːriən/","nhà sử học","-ian","The historian visited our school.",true],
+["historically","adv","/hɪˈstɔːrɪkli/","xét về mặt lịch sử","-ally","Historically, this was a small school.",true]]},
+{root:"INTELLIGENCE",meaning:"trí thông minh",words:[
+["intelligence","noun","/ɪnˈtelɪdʒəns/","trí thông minh","-ence","The puzzle tests your intelligence."],
+["intelligent","adj","/ɪnˈtelɪdʒənt/","thông minh","-ent","She is an intelligent student."],
+["intelligently","adv","/ɪnˈtelɪdʒəntli/","một cách thông minh","-ly","He answered the question intelligently."]]},
+{root:"SCIENCE",meaning:"khoa học",words:[
+["science","noun","/ˈsaɪəns/","khoa học","-ence","Science is my favorite subject."],
+["scientist","noun","/ˈsaɪəntɪst/","nhà khoa học","-ist","A scientist studies the natural world."],
+["scientific","adj","/ˌsaɪənˈtɪfɪk/","thuộc khoa học","-ific","We did a scientific experiment."],
+["scientifically","adv","/ˌsaɪənˈtɪfɪkli/","một cách khoa học","-ally","We tested our idea scientifically.",true]]}
+];
+// [display phrase with {preposition}, type, American IPA, Vietnamese meaning, original question, correct, distractors, explanation, group, extension]
+const collocations=[
+["a visit {to} a place","noun phrase","/ə ˈvɪzɪt tu ə pleɪs/","một chuyến tham quan tới một nơi","We went on a visit ___ a famous school.","to",["at","on","of"],"a visit to + place = a trip to a place.","Verb & noun phrases"],
+["{at} break time","time phrase","/æt breɪk taɪm/","vào giờ ra chơi","We usually chat ___ break time.","at",["on","to","of"],"At is used with break time.","Time"],
+["{at} the school gate","place phrase","/æt ðə skuːl ɡeɪt/","tại cổng trường","Meet me ___ the school gate, where the bus stops.","at",["on","of","to"],"At identifies a specific meeting point.","Place"],
+["{at} noon","time phrase","/æt nuːn/","vào buổi trưa","The bell rings ___ noon.","at",["on","in","of"],"Use at for a specific time: at noon.","Time"],
+["{at} midnight","time phrase","/æt ˈmɪdnaɪt/","vào nửa đêm","The clock struck twelve ___ midnight.","at",["on","in","of"],"Use at for a specific time: at midnight.","Time"],
+["{at} night","time phrase","/æt naɪt/","vào ban đêm","Owls are often active ___ night.","at",["on","to","of"],"At night is a fixed time expression.","Time"],
+["{at} the weekend (UK)","time phrase","/ət ðə ˈwiːkend/","vào cuối tuần (Anh-Anh)","British English: We play football ___ the weekend.","at",["in","to","of"],"British English commonly uses at the weekend. US English often uses on the weekend.","Time"],
+["{on} weekends (US)","time phrase","/ɑːn ˈwiːkendz/","vào các dịp cuối tuần (Anh-Mỹ)","American English: I practice music ___ weekends.","on",["at","in","of"],"American English commonly uses on weekends.","Time"],
+["be famous {for} something","adjective phrase","/bi ˈfeɪməs fər ˈsʌmθɪŋ/","nổi tiếng về điều gì","Our school is famous ___ its beautiful library.","for",["at","of","to"],"Famous for + reason; famous as + role.","Adjective + preposition"],
+["be well-known {for} something","adjective phrase","/bi ˌwel ˈnoʊn fər ˈsʌmθɪŋ/","được biết đến nhiều về điều gì","The school is well-known ___ its science club.","for",["at","of","to"],"Well-known for + reason or achievement.","Adjective + preposition"],
+["be proud {of} somebody / something","adjective phrase","/bi praʊd əv ˈsʌmbədi/","tự hào về ai / điều gì","We are proud ___ our school's achievements.","of",["at","on","to"],"Proud of + noun / pronoun / V-ing.","Adjective + preposition"],
+["be good {at} something / V-ing","adjective phrase","/bi ɡʊd æt ˈsʌmθɪŋ/","giỏi về lĩnh vực gì","Linh is good ___ drawing pictures.","at",["on","of","to"],"Good at + noun or V-ing means skilled in an activity.","Adjective + preposition"],
+["be different {from} something","adjective phrase","/bi ˈdɪfrənt frəm ˈsʌmθɪŋ/","khác với","Our new timetable is different ___ the old one.","from",["of","on","at"],"Different from introduces the thing being compared.","Adjective + preposition"],
+["do a project {on} something","verb phrase","/du ə ˈprɑːdʒekt ɑːn ˈsʌmθɪŋ/","làm dự án về chủ đề gì","Our class is doing a project ___ local history.","on",["at","of","to"],"A project on + topic = a project about a subject.","Verb & noun phrases"],
+["get ready {for} something","verb phrase","/ɡet ˈredi fər ˈsʌmθɪŋ/","chuẩn bị, sẵn sàng cho","We are getting ready ___ our entrance exam.","for",["at","on","of"],"Get ready for + noun; get ready to + verb.","Verb & noun phrases"],
+["{in} the schoolyard","place phrase","/ɪn ðə ˈskuːljɑːrd/","trong sân trường","The children are playing ___ the schoolyard.","in",["of","to","from"],"In refers to an area or enclosed space.","Place"],
+["{in} the playground","place phrase","/ɪn ðə ˈpleɪɡraʊnd/","trong sân chơi","The children are running ___ the playground.","in",["of","to","from"],"In is used to refer to an area.","Place"],
+["{in} the library","place phrase","/ɪn ðə ˈlaɪbreri/","trong thư viện","The students are reading books ___ the library.","in",["on","of","to"],"In means inside a room or building.","Place"],
+["{in} the lab","place phrase","/ɪn ðə læb/","trong phòng thí nghiệm","We do experiments ___ the lab.","in",["on","of","to"],"In means inside a room.","Place"],
+["{in} the gym","place phrase","/ɪn ðə dʒɪm/","trong nhà thể chất","Students are exercising ___ the gym.","in",["on","of","to"],"In means inside a room or building.","Place"],
+["{in} the morning","time phrase","/ɪn ðə ˈmɔːrnɪŋ/","vào buổi sáng","I get up early ___ the morning.","in",["at","of","to"],"Use in with general parts of the day.","Time"],
+["{in} the afternoon","time phrase","/ɪn ði ˌæftərˈnuːn/","vào buổi chiều","We have art lessons ___ the afternoon.","in",["at","of","to"],"Use in with general parts of the day.","Time"],
+["{in} the evening","time phrase","/ɪn ði ˈiːvnɪŋ/","vào buổi tối","I do my homework ___ the evening.","in",["at","of","to"],"Use in with parts of the day, without a specific day.","Time"],
+["{in front of} something","place phrase","/ɪn frʌnt əv ˈsʌmθɪŋ/","ở phía trước","Let's take a photo ___ the school, facing its main entrance.","in front of",["during","since","from"],"In front of means before the front side of something.","Place"],
+["take part {in} something","verb phrase","/teɪk pɑːrt ɪn ˈsʌmθɪŋ/","tham gia hoạt động","Students take part ___ outdoor activities after class.","in",["on","at","of"],"Take part in + activity. Join a club needs no preposition.","Verb & noun phrases"],
+["{on} the first floor","place phrase","/ɑːn ðə fɜːrst flɔːr/","ở tầng thứ nhất","The office is ___ the first floor.","on",["in","at","of"],"Use on with building floors.","Place"],
+["{on} the second floor","place phrase","/ɑːn ðə ˈsekənd flɔːr/","ở tầng thứ hai","The science lab is ___ the second floor.","on",["in","at","of"],"Use on for building floors.","Place"],
+["{on} the third floor","place phrase","/ɑːn ðə θɜːrd flɔːr/","ở tầng thứ ba","Our classroom is ___ the third floor.","on",["in","at","of"],"Use on with building floors.","Place"],
+["{on} the wall","place phrase","/ɑːn ðə wɔːl/","trên tường","There is a map hanging ___ the wall.","on",["in","to","of"],"On indicates contact with a surface.","Place"],
+["{on} the board","place phrase","/ɑːn ðə bɔːrd/","trên bảng","The teacher wrote the question ___ the board.","on",["in","to","of"],"On is used for a surface.","Place"],
+["{on} the desk","place phrase","/ɑːn ðə desk/","trên bàn","The books are lying ___ the desk.","on",["in","of","to"],"On is used for a surface.","Place"],
+["{on} Monday morning","time phrase","/ɑːn ˈmʌndeɪ ˈmɔːrnɪŋ/","vào sáng thứ Hai","We have a school assembly ___ Monday morning.","on",["in","at","of"],"Use on with days and specific day + part of day.","Time"],
+["prepare {for} something","verb phrase","/prɪˈper fər ˈsʌmθɪŋ/","chuẩn bị cho","We are preparing ___ the school festival.","for",["at","on","of"],"Prepare for + noun; prepare to + verb.","Verb & noun phrases"],
+["remind somebody {of} something","verb phrase","/rɪˈmaɪnd ˈsʌmbədi əv ˈsʌmθɪŋ/","gợi ai nhớ đến điều gì","This photograph reminds me ___ my first day at school.","of",["at","on","to"],"Remind someone of + memory or connection.","Verb & noun phrases"],
+["be interested {in} something","adjective phrase","/bi ˈɪntrəstɪd ɪn ˈsʌmθɪŋ/","quan tâm, hứng thú với","I am interested ___ learning about science.","in",["on","at","of"],"Interested in + noun or V-ing.","Adjective + preposition",true],
+["be equipped {with} something","adjective phrase","/bi ɪˈkwɪpt wɪð ˈsʌmθɪŋ/","được trang bị bằng / với","The lab is equipped ___ modern computers.","with",["at","on","of"],"Equipped with introduces the equipment provided.","Adjective + preposition",true],
+["learn {about} something","verb phrase","/lɜːrn əˈbaʊt ˈsʌmθɪŋ/","tìm hiểu về","We learned ___ the school's history during our visit.","about",["at","to","on"],"Learn about + topic means gain information about it.","Verb & noun phrases",true],
+["study {at} a school","verb phrase","/ˈstʌdi æt ə skuːl/","học tại một trường","My sister studies ___ a nearby secondary school.","at",["of","to","on"],"Study at + school or institution.","Verb & noun phrases",true],
+["go {to} school","verb phrase","/ɡoʊ tə skuːl/","đi học","I go ___ school by bike every morning.","to",["at","on","of"],"Go to school is the ordinary expression for attending school.","Verb & noun phrases",true],
+["{in} Grade 7","grade expression","/ɪn ɡreɪd ˈsevən/","học lớp 7","My cousin is ___ Grade 7 this year.","in",["at","on","of"],"In Grade 7 identifies the grade level.","Place",true]
+];
+const posName={noun:"n.",verb:"v.",adj:"adj.",adv:"adv."};
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const attr=esc;
+const plainPhrase=p=>p.replace(/[{}]/g,"");const phraseHtml=p=>esc(p).replace(/\{([^}]+)\}/g,'<span class="prep">$1</span>');
+const hintFor=w=>w[4];
+function wordHtml(w){const word=w[0],h=w[4];if(h==="well- … -ed")return '<span class="suffix">well-</span>equipp<span class="suffix">ed</span>';const suff=h.startsWith("-")?h.slice(1):""; return suff&&word.endsWith(suff)?esc(word.slice(0,-suff.length))+'<span class="suffix">'+esc(suff)+'</span>':esc(word)}
+function speakButton(text,label="Listen"){return '<button class="sound" data-speak="'+attr(text)+'" aria-label="Listen to '+attr(text)+'">🔊 '+label+'</button>'}
+function pos(w){return '<span class="pos '+w[1]+'">'+posName[w[1]]+'</span>'}
+const extension='<span class="ext" title="Additional useful vocabulary">+ Extra</span>';
+function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+let tab="family";const state={family:{mode:"learn",filter:"all",search:"",extras:true,deck:[],i:0,reveals:new Set(),known:new Set(),again:new Set(),hints:true},coll:{mode:"learn",filter:"all",search:"",extras:true,deck:[],i:0,answers:new Map(),options:[],again:new Set()}};
+let toastTimer;function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),2500)}
+function speak(text){if(!("speechSynthesis" in window)){toast("Pronunciation is not supported on this browser.");return}try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\s*\((UK|US)\)/g,"").replace(/\s*\/\s*/g," or ").replace(/V-ing/g,"a verb ending in i n g"));u.lang="en-US";u.rate=.87;const voices=speechSynthesis.getVoices();const voice=voices.find(v=>v.lang==="en-US"&&v.localService)||voices.find(v=>v.lang==="en-US");if(voice)u.voice=voice;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")toast("Audio voice unavailable. Try another browser or device.")};speechSynthesis.speak(u)}catch(e){toast("Audio is unavailable on this device.")}}
+function visibleFamilies(s){return families.map((f,fi)=>({...f,fi,words:f.words.map((w,wi)=>({w,wi})).filter(({w})=>s.extras||!w[6])})).filter(f=>s.filter==="all"||f.root===s.filter).filter(f=>!s.search||[f.root,f.meaning,...f.words.flatMap(({w})=>w)].join(" ").toLowerCase().includes(s.search.toLowerCase()))}
+function visibleColl(s){return collocations.map((c,ci)=>({c,ci})).filter(({c})=>(s.extras||!c[9])&&(s.filter==="all"||c[8]===s.filter)&&(!s.search||c.join(" ").toLowerCase().includes(s.search.toLowerCase())))}
+function choices(s){return tab==="family"?families.map(f=>f.root):[...new Set(collocations.map(c=>c[8]))]}
+function filterHtml(s){return '<div class="tools"><input class="search" type="search" placeholder="'+(tab==="family"?"Search a word or meaning…":"Search a phrase or meaning…")+'" aria-label="Search vocabulary" value="'+attr(s.search)+'"><select class="select" aria-label="Filter category" data-action="filter"><option value="all">All '+(tab==="family"?"families":"categories")+'</option>'+choices(s).map(x=>'<option '+(x===s.filter?"selected":"")+' value="'+attr(x)+'">'+esc(x)+'</option>').join("")+'</select><label class="filter-note"><input type="checkbox" data-action="extras" '+(s.extras?"checked":"")+'> Include extras</label><span class="count" id="count"></span></div>'}
+function renderFamilyList(s){let items=visibleFamilies(s);$("#count").textContent=items.length+" families · "+items.reduce((n,f)=>n+f.words.length,0)+" words";$("#listarea").innerHTML=items.length?'<div class="family-grid">'+items.map(f=>'<details class="family" open><summary><span>'+f.root+'</span><small>'+esc(f.meaning)+'</small></summary>'+f.words.map(({w})=>'<div class="wordrow"><div><strong class="'+w[1]+'">'+wordHtml(w)+'</strong> '+pos(w)+(w[6]?extension:"")+'<div class="ipa">'+esc(w[2])+'</div><div class="meaning">'+esc(w[3])+'</div><div class="example">'+esc(w[5])+'</div></div>'+speakButton(w[0],"US")+'</div>').join("")+'</details>').join("")+'</div>':'<div class="empty">No words match your search.</div>'}
+function renderCollList(s){let items=visibleColl(s);$("#count").textContent=items.length+" phrases";$("#listarea").innerHTML=items.length?'<div class="coll-grid">'+items.map(({c})=>'<article class="coll-card"><div class="category">'+esc(c[8])+(c[9]?" · Extra":"")+'</div><div class="coll-top"><div><h3>'+phraseHtml(c[0])+'</h3><span class="pos phrase">'+esc(c[1])+'</span><div class="ipa">'+esc(c[2])+'</div></div>'+speakButton(plainPhrase(c[0]),"US")+'</div><div class="meaning">'+esc(c[3])+'</div><div class="example">'+esc(c[4].replace("___",c[5]))+'</div></article>').join("")+'</div>':'<div class="empty">No phrases match your search.</div>'}
+function renderLearn(s){$("#content").innerHTML=filterHtml(s)+(tab==="family"?'<div class="legend"><span class="noun">Noun</span><span class="verb">Verb</span><span class="adj">Adjective</span><span class="adv">Adverb</span><span class="suffix">Word ending</span><span>+ Extra = topic-related extension</span></div><div id="listarea"></div>':'<div class="legend"><span class="phrase">Collocation</span><span class="prep">Preposition</span><span>+ Extra = topic-related extension</span></div><div id="listarea"></div>');tab==="family"?renderFamilyList(s):renderCollList(s)}
+function allDeck(s){if(tab==="family")return visibleFamilies(s).filter(f=>f.words.length>=2).map(f=>({fi:f.fi,wi:0,key:String(f.fi)}));return visibleColl(s).map(({ci})=>({ci,key:String(ci)}))}
+function resetDeck(s,kind="all"){let d=kind==="again"?allDeck(s).filter(x=>s.again.has(x.key)):allDeck(s);s.deck=shuffle(d);s.i=0;s.again=new Set();if(tab==="family"){s.reveals=new Set();s.known=new Set()}else{s.answers=new Map();s.options=[];makeOptions(s)}}
+function makeOptions(s){if(!s.deck[s.i]){s.options=[];return}const c=collocations[s.deck[s.i].ci];s.options=shuffle([c[5],...c[6]])}
+function cardKey(s){return s.deck[s.i]?.key}
+function switchCard(s,to){s.i=Math.max(0,Math.min(s.deck.length,to));if(tab==="family"){}else makeOptions(s);renderFlash(s)}
+function targetWords(s,card){return families[card.fi].words.map((w,wi)=>({w,wi})).filter(({w,wi})=>wi!==card.wi&&(s.extras||!w[6]))}
+function revealKey(s,wi){return cardKey(s)+":"+wi}
+// Only label nouns when this family includes both a person and a non-person noun.
+const personNouns=new Set(["educator","examiner","historian","scientist"]);
+function familyPos(w,f,s){
+  const nouns=f.words.filter(t=>t[1]==="noun"&&(s.extras||!t[6]));
+  const mixed=nouns.some(t=>personNouns.has(t[0]))&&nouns.some(t=>!personNouns.has(t[0]));
+  if(w[1]!=="noun"||!mixed)return pos(w);
+  return '<span class="pos noun">n. <span class="noun-note">('+ (personNouns.has(w[0])?"person":"thing / idea") +')</span></span>';
+}
+function progress(s){return s.deck.length?Math.round(Math.min(s.i+1,s.deck.length)/s.deck.length*100):0}
+function flashHeader(s,label){return '<div class="flashbar"><span>'+label+'</span><span>Card '+Math.min(s.i+1,s.deck.length)+' / '+s.deck.length+'</span></div><div class="progress"><div style="width:'+progress(s)+'%"></div></div>'}
+function sidebar(s){let fam=tab==="family";let answered=fam?s.known.size:s.answers.size;let correct=fam?s.known.size:[...s.answers.values()].filter(x=>x.correct).length;return '<aside class="sidebar"><h3>Practice session</h3><div class="stat"><span>'+ (fam?"Got it":"Answered")+'</span><strong>'+answered+'</strong></div>'+(!fam?'<div class="stat"><span>Correct</span><strong>'+correct+'</strong></div>':'')+'<div class="stat"><span>Practice again</span><strong>'+s.again.size+'</strong></div><div class="stat"><span>Total cards</span><strong>'+s.deck.length+'</strong></div><div class="sidebtns"><button class="btn mini" data-action="restart">↻ Shuffle & restart</button><button class="btn mini" data-action="retry" '+(!s.again.size?"disabled":"")+'>Practice marked cards</button><button class="btn mini subtle" data-mode="learn">Back to word list</button></div><p class="sidehelp">'+(fam?'Say each answer aloud before revealing it. Mark “Practice again” if you need another try.':'Choose a preposition. Feedback appears immediately; correct answers are highlighted.')+'</p></aside>'}
+function renderFlash(s){if(!s.deck.length){$("#content").innerHTML='<div class="empty">No flashcards for this selection. <button class="btn mini" data-action="clear">Show all</button></div>';return}let card=s.deck[s.i],main;
+if(!card){main=flashHeader(s,"Session complete")+'<div class="flashinner done"><h3>Nice work!</h3><p>'+ (tab==="family"?s.known.size+" cards marked as known.":([...s.answers.values()].filter(a=>a.correct).length)+" / "+s.answers.size+" answered correctly.")+'</p><button class="btn primary" data-action="retry" '+(!s.again.size?"disabled":"")+'>Practice marked cards ('+s.again.size+')</button> <button class="btn" data-action="restart">New round</button></div><div class="actions"><button class="btn" data-action="prev">← Previous</button></div>'}
+else if(tab==="family"){
+const f=families[card.fi],w=f.words[0],targets=targetWords(s,card);
+const rootShown=s.reveals.has(revealKey(s,0));
+const all=rootShown&&targets.every(({wi})=>s.reveals.has(revealKey(s,wi)));
+main=flashHeader(s,"Word family")+'<div class="flashinner family-inner"><div class="family-flash-grid"><section class="root-card" aria-label="Base word"><div class="prompt">Base word · Read aloud</div><div class="bigword '+w[1]+'">'+wordHtml(w)+'</div>'+familyPos(w,f,s)+'<div class="ipa">'+esc(w[2])+'</div><div class="root-actions">'+speakButton(w[0],"Listen")+'<button class="btn mini" data-action="reveal" data-index="0" aria-expanded="'+rootShown+'">'+(rootShown?"Hide meaning":"Reveal meaning")+'</button></div>'+(rootShown?'<div class="root-meaning"><div class="meaning">'+esc(w[3])+'</div><div class="example">'+esc(w[5])+'</div></div>':'')+'</section><section class="forms-card" aria-label="Other word forms"><div class="target-title">Say the other word forms</div><p class="guide">Use the part of speech and word-ending hint. Say the word before revealing it.</p><div class="tools" style="margin-bottom:10px"><button class="btn mini" data-action="hint">'+(s.hints?"Hide hints":"Show hints")+'</button><button class="btn mini subtle" data-action="revealall">'+(all?"Hide all answers":"Reveal all answers")+'</button></div><div class="targets">'+targets.map(({w:t,wi})=>{
+let shown=s.reveals.has(revealKey(s,wi));return '<div class="target"><div class="target-left">'+(shown?'<div class="answer '+t[1]+'">'+wordHtml(t)+' '+familyPos(t,f,s)+'</div><div class="ipa">'+esc(t[2])+'</div><div class="targetmean">'+esc(t[3])+'</div><div class="example">'+esc(t[5])+'</div>':familyPos(t,f,s))+'</div>'+(!shown&&s.hints?'<span class="hint">'+esc(hintFor(t))+'</span>':'')+'<div class="target-actions">'+(shown?speakButton(t[0],"US"):'')+'<button class="btn mini revealbtn" data-action="reveal" data-index="'+wi+'" aria-expanded="'+shown+'">'+(shown?"Hide":"Reveal")+'</button></div></div>'
+}).join("")+'</div></section></div></div><div class="actions"><button class="btn" data-action="prev" '+(s.i===0?"disabled":"")+'>← Previous</button><div class="group"><button class="btn" data-action="again">↻ Practice again'+(s.again.has(card.key)?" ✓":"")+'</button><button class="btn primary" data-action="known">Got it →'+(s.known.has(card.key)?" ✓":"")+'</button><button class="btn" data-action="next">Skip →</button></div></div>'
+}
+else{const c=collocations[card.ci],a=s.answers.get(card.key),masked=esc(c[0]).replace(/\{[^}]+\}/g,'<span class="blank">___</span>');main=flashHeader(s,esc(c[8]))+'<div class="flashinner"><div class="flashhero"><div class="prompt">Choose the missing preposition</div><div class="bigword phrase" style="font-size:clamp(25px,4.5vw,42px)">'+(a?phraseHtml(c[0]):masked)+'</div><span class="pos phrase">'+esc(c[1])+'</span>'+(a?'<div class="ipa">'+esc(c[2])+'</div>':'')+'<div class="meaning">'+esc(c[3])+'</div></div><div class="sentence">'+esc(c[4]).replace("___",a?'<span class="prep">'+esc(c[5])+'</span>':'<span class="blank">___</span>')+'</div><div class="options">'+s.options.map((o,i)=>'<button class="option '+(a?(o===c[5]?"correct":o===a.choice?"wrong":""):"")+'" data-action="choose" data-index="'+i+'" '+(a?"disabled":"")+'><span class="letter">'+"ABCD"[i]+'</span>'+esc(o)+(a&&o===c[5]?" ✓":a&&o===a.choice?" ✕":"")+'</button>').join("")+'</div>'+(a?'<div class="feedback '+(a.correct?"":"wrong")+'" role="status"><strong>'+(a.correct?"✓ Correct!":"Not quite. Correct answer: "+esc(c[5]))+'</strong><div>'+esc(c[7])+'</div>'+speakButton(plainPhrase(c[0]),"Listen")+'</div>':'')+'</div><div class="actions"><button class="btn" data-action="prev" '+(s.i===0?"disabled":"")+'>← Previous</button><div class="group"><button class="btn" data-action="mark">'+(s.again.has(card.key)?"Marked ✓":"↻ Mark for practice")+'</button><button class="btn primary" data-action="next" '+(!a?"disabled":"")+'>Next →</button></div></div>'}
+$("#content").innerHTML='<div class="flash-layout '+(tab==="family"?"family-flash":"")+'"><div class="flash-panel">'+main+'</div>'+sidebar(s)+'</div>'}
+// Practice banks. All word-form drill items reference the studied Word Families.
+const practiceWordMap=new Map(families.flatMap(f=>f.words.map(w=>[w[0],w])));
+const fullPos={noun:"noun",verb:"verb",adj:"adjective",adv:"adverb"};
+const stressPosition={
+  educate:1,education:3,educational:3,educator:1,educated:1,
+  celebrate:1,celebration:3,equip:2,equipment:2,
+  examine:2,exam:2,examination:4,examiner:2,
+  enter:1,entrance:1,famous:1,gifted:1,historic:2,historical:2,
+  intelligence:2,intelligent:2,intelligently:2,scientist:1,scientific:3
+};
+const ordinal=n=>({1:"1st",2:"2nd",3:"3rd",4:"4th"}[n]||n+"th");
+function oddWordQuestion(words,odd,type){
+  return {words,correct:odd,type,options:words};
+}
+const posQuestions=[
+  oddWordQuestion(["education","educator","equipment","celebrate"],"celebrate","pos"),
+  oddWordQuestion(["educate","examine","equip","famous"],"famous","pos"),
+  oddWordQuestion(["gifted","historic","intelligent","celebration"],"celebration","pos"),
+  oddWordQuestion(["history","scientist","intelligence","enter"],"enter","pos"),
+  oddWordQuestion(["educational","historical","scientific","intelligently"],"intelligently","pos"),
+  oddWordQuestion(["educate","celebrate","enter","exam"],"exam","pos"),
+  oddWordQuestion(["educator","examiner","scientist","educational"],"educational","pos"),
+  oddWordQuestion(["famous","gifted","historical","equipment"],"equipment","pos"),
+  oddWordQuestion(["education","celebration","examination","scientific"],"scientific","pos"),
+  oddWordQuestion(["equip","examine","enter","intelligence"],"intelligence","pos"),
+  oddWordQuestion(["historic","intelligent","well-equipped","educate"],"educate","pos"),
+  oddWordQuestion(["educator","exam","history","historical"],"historical","pos")
+];
+const stressQuestions=[
+  oddWordQuestion(["enter","famous","gifted","equip"],"equip","stress"),
+  oddWordQuestion(["educate","celebrate","scientist","examine"],"examine","stress"),
+  oddWordQuestion(["equipment","examine","historic","celebrate"],"celebrate","stress"),
+  oddWordQuestion(["education","celebration","scientific","historical"],"historical","stress"),
+  oddWordQuestion(["examiner","historical","intelligence","educator"],"educator","stress"),
+  oddWordQuestion(["intelligent","intelligence","examiner","education"],"education","stress"),
+  oddWordQuestion(["educational","scientific","celebration","intelligent"],"intelligent","stress"),
+  oddWordQuestion(["gifted","entrance","enter","exam"],"exam","stress"),
+  oddWordQuestion(["historic","examiner","equipment","scientist"],"scientist","stress"),
+  oddWordQuestion(["educate","educator","celebrate","historic"],"historic","stress"),
+  oddWordQuestion(["educational","scientific","education","examination"],"examination","stress"),
+  oddWordQuestion(["examiner","historic","intelligence","educational"],"educational","stress")
+];
+// Each sentence has two options and exactly one intended answer in context.
+const prepQuestions=[
+ ["Our class is going on a visit ___ a secondary school tomorrow.","to","at","a visit to + place","một chuyến tham quan đến một nơi"],
+ ["His school is famous ___ its talented students.","for","of","be famous for + reason","nổi tiếng về điều gì"],
+ ["The school is well-known ___ its excellent science facilities.","for","at","be well-known for + reason","được biết đến nhiều về điều gì"],
+ ["We are proud ___ our team's achievements.","of","at","be proud of + noun / V-ing","tự hào về"],
+ ["Mai is good ___ solving math problems.","at","for","be good at + noun / V-ing","giỏi về lĩnh vực hoặc hoạt động nào đó"],
+ ["Our classroom is different ___ the one upstairs.","from","of","be different from + noun","khác với"],
+ ["We are doing a project ___ the history of our town.","on","to","do a project on + topic","làm dự án về một chủ đề"],
+ ["The students are getting ready ___ the English competition.","for","of","get ready for + noun","chuẩn bị cho"],
+ ["Would you like to take part ___ our school art club's activities?","in","on","take part in + activity","tham gia hoạt động"],
+ ["We are preparing ___ the entrance exam.","for","to","prepare for + noun; prepare to + verb","chuẩn bị cho danh từ"],
+ ["This old picture reminds me ___ my first day at school.","of","with","remind somebody of something","gợi ai nhớ đến điều gì"],
+ ["Many students talk with their friends ___ break time.","at","on","at break time","vào giờ ra chơi"],
+ ["Our school has a flag ceremony ___ Monday morning.","on","in","on + day / day + part of day","dùng on với ngày cụ thể"],
+ ["I usually read my lessons ___ the evening.","in","at","in the morning / afternoon / evening","vào một buổi chung trong ngày"],
+ ["The lunch bell rings ___ noon.","at","on","at + specific time","vào lúc mười hai giờ trưa"],
+ ["Wait for us ___ the school gate before the trip.","at","on","at + specific point","tại một địa điểm cụ thể"],
+ ["The computer room is ___ the second floor.","on","in","on + floor","ở tầng nào đó"],
+ ["There is a map hanging ___ the classroom wall.","on","in","on + surface","trên một bề mặt"]
+].map(([sentence,correct,distractor,rule,meaning])=>({type:"prep",sentence,correct,options:[correct,distractor],rule,meaning}));
+const practiceBanks={
+ pos:{title:"1. Different part of speech",instruction:"Choose the word whose part of speech is different from the other three.",questions:posQuestions},
+ stress:{title:"2. Different word stress",instruction:"Choose the word whose primary stress is on a different syllable from the other three. Count syllables from the beginning of the word.",questions:stressQuestions},
+ prep:{title:"Choose the correct preposition",instruction:"Choose A or B to complete each sentence.",questions:prepQuestions}
+};
+let practiceFamily="pos";
+const practiceSessions={};
+function practiceKey(){return tab==="family"?practiceFamily:"prep"}
+function createPracticeSession(key,onlyWrong=false){
+ const old=practiceSessions[key];let items=practiceBanks[key].questions.map((q,id)=>({q,id}));
+ if(onlyWrong&&old)items=items.filter(x=>old.answers.has(x.id)&&!old.answers.get(x.id).correct);
+ let deck=shuffle(items).map(x=>({...x,options:shuffle(x.q.options)}));
+ return practiceSessions[key]={deck,answers:new Map(),index:0};
+}
+function getPracticeSession(key){return practiceSessions[key]||createPracticeSession(key)}
+function practiceStats(s){
+ let correct=[...s.answers.values()].filter(a=>a.correct).length;
+ return {correct,wrong:s.answers.size-correct,answered:s.answers.size,total:s.deck.length};
+}
+function practiceExplanation(q){
+ if(q.type==="prep"){
+  return '<div class="practice-rule"><strong>'+esc(q.rule)+'</strong><div class="meaning">'+esc(q.meaning)+'</div><div class="example">'+esc(q.sentence.replace("___",q.correct))+'</div></div>';
+ }
+ let odd=practiceWordMap.get(q.correct), others=q.words.filter(w=>w!==q.correct), type=q.type;
+ let why=type==="pos"?q.correct+' is '+(['adj','adv'].includes(odd[1])?'an ':'a ')+fullPos[odd[1]]+'; the other three are '+fullPos[practiceWordMap.get(others[0])[1]]+'s.':q.correct+' has primary stress on the '+ordinal(stressPosition[q.correct])+' syllable; the other three have primary stress on the '+ordinal(stressPosition[others[0]])+' syllable.';
+ return '<p class="practice-why">'+esc(why)+'</p><div class="practice-compare">'+q.words.map(word=>{
+  let w=practiceWordMap.get(word),isOdd=word===q.correct;
+  return '<div class="practice-word-row '+(isOdd?"odd-word":"")+'"><div><strong class="'+w[1]+'">'+esc(word)+'</strong> '+pos(w)+'<div class="ipa">'+esc(w[2])+'</div><div class="meaning">'+esc(w[3])+'</div></div>'+(type==="stress"?'<span class="stress-mark">'+ordinal(stressPosition[word])+' syllable</span>':'')+speakButton(word,"US")+'</div>';
+ }).join("")+'</div>';
+}
+function practiceExercisePicker(){
+ if(tab!=="family")return "";
+ return '<div class="practice-picker" aria-label="Practice exercises">'+["pos","stress"].map(key=>{
+ let bank=practiceBanks[key],s=practiceSessions[key],st=s?practiceStats(s):null;
+ return '<button class="practice-exercise '+(key===practiceFamily?"selected":"")+'" data-action="pr-exercise" data-key="'+key+'" aria-pressed="'+(key===practiceFamily)+'"><strong>'+esc(bank.title)+'</strong><span>'+bank.questions.length+' questions'+(st&&st.answered?' · '+st.correct+'/'+st.total+' correct':'')+'</span></button>';
+ }).join("")+'</div>';
+}
+function renderPractice(){
+ const key=practiceKey(),bank=practiceBanks[key],s=getPracticeSession(key),st=practiceStats(s),item=s.deck[s.index];
+ const done=st.answered===st.total&&st.total>0;
+ let panel="";
+ if(!item){
+   panel='<div class="flashinner done"><h3>Practice complete!</h3><p>'+st.correct+' / '+st.total+' correct</p><div class="practice-summary"><span>Correct: '+st.correct+'</span><span>Needs practice: '+st.wrong+'</span></div><button class="btn primary" data-action="pr-retry" '+(!st.wrong?"disabled":"")+'>Retry incorrect ('+st.wrong+')</button> <button class="btn" data-action="pr-restart">Start a new round</button></div>';
+ }else{
+  let q=item.q,a=s.answers.get(item.id),selected=a?.choice;
+  let prompt=q.type==="prep"?esc(q.sentence).replace("___",'<span class="blank">'+(a?esc(q.correct):"___")+'</span>'):(q.type==="pos"?"Which word has a different part of speech?":"Which word has a different primary stress?");
+  panel='<div class="flashinner practice-body"><div class="practice-question">'+prompt+'</div><div class="options practice-options '+(q.type==="prep"?"two-options":"")+'">'+item.options.map((opt,i)=>{
+    let flag=a?(opt===q.correct?"correct":opt===selected?"wrong":""):"";
+    return '<button class="option '+flag+'" data-action="pr-choose" data-index="'+i+'" '+(a?"disabled":"")+'><span class="letter">'+"ABCD"[i]+'</span><span>'+esc(opt)+'</span>'+(a&&opt===q.correct?" ✓":a&&opt===selected?" ✕":"")+'</button>';
+  }).join("")+'</div>'+(a?'<div class="feedback '+(a.correct?"":"wrong")+'" role="status"><strong>'+(a.correct?"✓ Correct!":"Not quite. Correct answer: "+esc(q.correct))+'</strong>'+practiceExplanation(q)+'</div>':'')+'</div>';
+ }
+ let nav='<div class="actions practice-actions"><button class="btn" data-action="pr-prev" '+(s.index<=0?"disabled":"")+'>← Previous</button><div class="group"><button class="btn" data-action="pr-restart">↻ Restart</button>'+(item?'<button class="btn primary" data-action="pr-next" '+(!s.answers.has(item.id)?"disabled":"")+'>'+(s.index===st.total-1&&done?"Finish":"Next →")+'</button>':'')+'</div></div>';
+ $("#content").innerHTML=practiceExercisePicker()+'<div class="practice-heading"><h3>'+esc(bank.title)+'</h3><p>'+esc(bank.instruction)+'</p></div><div class="practice-layout"><div class="flash-panel"><div class="flashbar"><span>'+(item?'Question '+(s.index+1)+' / '+st.total:'Completed')+'</span><span>'+st.correct+' correct</span></div><div class="progress"><div style="width:'+Math.round(st.answered/Math.max(1,st.total)*100)+'%"></div></div>'+panel+nav+'</div><aside class="sidebar practice-sidebar"><h3>Question navigator</h3><div class="practice-nav">'+s.deck.map((x,i)=>{
+ let a=s.answers.get(x.id),c=a?(a.correct?"is-correct":"is-wrong"):"";
+ return '<button class="practice-jump '+c+(i===s.index?" current":"")+'" data-action="pr-jump" data-index="'+i+'" aria-label="Question '+(i+1)+(a?(a.correct?", correct":", incorrect"):"")+'" '+(i===s.index?'aria-current="step"':'')+'>'+(i+1)+'</button>';
+ }).join("")+'</div><div class="stat"><span>Answered</span><strong>'+st.answered+'/'+st.total+'</strong></div><div class="stat"><span>Correct</span><strong>'+st.correct+'</strong></div><div class="stat"><span>Incorrect</span><strong>'+st.wrong+'</strong></div><div class="sidebtns"><button class="btn mini" data-action="pr-retry" '+(!st.wrong?"disabled":"")+'>Retry incorrect</button>'+(done?'<button class="btn mini subtle" data-action="pr-finish">View results</button>':'')+'</div></aside></div>';
+}
+function handlePracticeAction(act,b){
+ if(act==="pr-exercise"){practiceFamily=b.dataset.key;renderPractice();return}
+ const key=practiceKey(),s=getPracticeSession(key),item=s.deck[s.index];
+ switch(act){
+ case "pr-choose":{
+  if(!item||s.answers.has(item.id))return;
+  let choice=item.options[Number(b.dataset.index)];if(!choice)return;
+  s.answers.set(item.id,{choice,correct:choice===item.q.correct});break;
+ }
+ case "pr-prev":s.index=Math.max(0,s.index-1);break;
+ case "pr-next":
+  if(!item||!s.answers.has(item.id))return;
+  if(s.index<s.deck.length-1)s.index++;
+  else if(s.answers.size===s.deck.length)s.index=s.deck.length;
+  else s.index=s.deck.findIndex(x=>!s.answers.has(x.id));
+  break;
+ case "pr-jump":s.index=Math.max(0,Math.min(s.deck.length-1,Number(b.dataset.index)));break;
+ case "pr-restart":createPracticeSession(key);break;
+ case "pr-retry":if(practiceStats(s).wrong)createPracticeSession(key,true);break;
+ case "pr-finish":if(s.answers.size===s.deck.length)s.index=s.deck.length;break;
+ }
+ renderPractice();
+}
+
+function render(){let s=state[tab];$("#section-title").textContent=tab==="family"?"Word Families":"Prepositional Collocations";$("#section-desc").textContent=tab==="family"?"Learn each family, then say its other word forms.":"Learn common phrases and choose the correct preposition.";document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));$("#mainview").setAttribute("aria-labelledby","tab-"+tab);document.querySelectorAll(".seg button").forEach(b=>{b.classList.toggle("active",b.dataset.mode===s.mode);b.setAttribute("aria-pressed",b.dataset.mode===s.mode)});s.mode==="learn"?renderLearn(s):s.mode==="practice"?renderPractice():renderFlash(s)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.speak){speak(b.dataset.speak);return}if(b.dataset.tab){tab=b.dataset.tab;render();return}let s=state[tab];if(b.dataset.mode){if(s.mode===b.dataset.mode)return;s.mode=b.dataset.mode;if(s.mode==="flash"&&!s.deck.length)resetDeck(s);render();return}const act=b.dataset.action;if(!act)return;if(act.startsWith("pr-")){handlePracticeAction(act,b);return}
+switch(act){
+case "restart":resetDeck(s);renderFlash(s);break;
+case "retry":resetDeck(s,"again");renderFlash(s);break;
+case "clear":s.filter="all";s.search="";resetDeck(s);renderFlash(s);break;
+case "hint":s.hints=!s.hints;renderFlash(s);break;
+case "reveal":{let k=revealKey(s,Number(b.dataset.index));s.reveals.has(k)?s.reveals.delete(k):s.reveals.add(k);renderFlash(s);break}
+case "revealall":{let t=[{wi:0},...targetWords(s,s.deck[s.i])],all=t.every(({wi})=>s.reveals.has(revealKey(s,wi)));t.forEach(({wi})=>all?s.reveals.delete(revealKey(s,wi)):s.reveals.add(revealKey(s,wi)));renderFlash(s);break}
+case "known":s.known.add(cardKey(s));s.again.delete(cardKey(s));switchCard(s,s.i+1);break;
+case "again":s.again.add(cardKey(s));s.known.delete(cardKey(s));switchCard(s,s.i+1);break;
+case "mark":s.again.has(cardKey(s))?s.again.delete(cardKey(s)):s.again.add(cardKey(s));renderFlash(s);break;
+case "choose":{let key=cardKey(s);if(s.answers.has(key))return;let choice=s.options[Number(b.dataset.index)],correct=choice===collocations[s.deck[s.i].ci][5];s.answers.set(key,{choice,correct});if(!correct)s.again.add(key);renderFlash(s);break}
+case "prev":switchCard(s,s.i-1);break;
+case "next":switchCard(s,s.i+1);break;
+}});
+document.addEventListener("input",e=>{const s=state[tab];if(e.target.matches(".search")){s.search=e.target.value;s.deck=[];tab==="family"?renderFamilyList(s):renderCollList(s)}});
+document.addEventListener("change",e=>{const s=state[tab];if(e.target.dataset.action==="filter"){s.filter=e.target.value;s.deck=[];renderLearn(s)}if(e.target.dataset.action==="extras"){s.extras=e.target.checked;s.deck=[];renderLearn(s)}});
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea,button"))return;if(state[tab].mode==="practice"){if(e.key==="ArrowLeft")document.querySelector('[data-action="pr-prev"]:not(:disabled)')?.click();if(e.key==="ArrowRight")document.querySelector('[data-action="pr-next"]:not(:disabled)')?.click();if(/^[1-4]$/.test(e.key))document.querySelector('[data-action="pr-choose"][data-index="'+(Number(e.key)-1)+'"]:not(:disabled)')?.click();return}if(state[tab].mode!=="flash")return;if(e.key==="ArrowLeft")document.querySelector('[data-action="prev"]:not(:disabled)')?.click();if(e.key==="ArrowRight")document.querySelector('[data-action="next"]:not(:disabled)')?.click();if(tab==="coll"&&/^[1-4]$/.test(e.key))document.querySelector('[data-action="choose"][data-index="'+(Number(e.key)-1)+'"]:not(:disabled)')?.click()});
+render();
+</script>
+
+<!-- Lucky Score Arcade 9.0: independent reward points, persistent between lesson activities. -->
+<dialog id="u6-reward-dialog" aria-labelledby="u6-reward-title">
+ <div class="u6-dialog-layout">
+  <div class="u6-dialog-header"><div><h2 id="u6-reward-title">🕹️ Lucky Score Arcade 9.0</h2><div class="u6-arcade-caption">Bonus scores · Tap a team's score to choose their turn</div></div><button type="button" id="u6-reward-close">← Return to lesson</button></div>
+  <iframe id="u6-reward-frame" title="Lucky Score Arcade 9.0" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;Lucky Score Arcade 9.0&lt;/title&gt;&lt;/head&gt;&lt;body&gt;&lt;div id=&quot;lucky-score-arcade-v9&quot;&gt;
+&lt;style&gt;
+#lucky-score-arcade-v9{--a:#2b87ff;--b:#ff8a3b;--stage:#10172d;--ink:#f2f5ff;--sub:#bac8e8;max-width:680px;margin:auto;display:grid;gap:10px;color:var(--foreground)}
+#lucky-score-arcade-v9 .ar-scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#lucky-score-arcade-v9 .ar-team{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+#lucky-score-arcade-v9 .ar-team-name{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#lucky-score-arcade-v9 .ar-dot{width:11px;height:11px;border-radius:50%;background:var(--a)}
+#lucky-score-arcade-v9 .ar-team:nth-child(2) .ar-dot{background:var(--b)}
+#lucky-score-arcade-v9 .ar-total{font-size:1.65em;font-weight:500;transform-origin:right center;line-height:1}
+#lucky-score-arcade-v9 .ar-total.bump{animation:ar-bump .45s ease both}
+@keyframes ar-bump{50%{transform:scale(1.3)}}
+#lucky-score-arcade-v9 .ar-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lucky-score-arcade-v9 .ar-nav button{white-space:normal;min-width:0}
+#lucky-score-arcade-v9 .ar-game-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#lucky-score-arcade-v9 .ar-turn{font-weight:500;color:var(--foreground)}
+#lucky-score-arcade-v9 .ar-stage{position:relative;overflow:hidden;border-radius:16px;background:var(--stage);color:var(--ink);display:grid;place-items:center;min-width:0}
+#lucky-score-arcade-v9 .ar-canvas{width:100%;height:auto;max-width:510px;display:block;aspect-ratio:360/302}
+#lucky-score-arcade-v9 .ar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,480px);padding:16px;box-sizing:border-box}
+#lucky-score-arcade-v9 .ar-tile{background:linear-gradient(145deg,#5849ac,#30286b);border:1px solid #9388e8;color:#fff;border-radius:12px;aspect-ratio:1.22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;box-shadow:0 4px 0 #201942;min-width:0;overflow:hidden;transition:transform .15s,background .2s}
+#lucky-score-arcade-v9 .ar-tile:active:not(:disabled){transform:translateY(3px)}
+#lucky-score-arcade-v9 .ar-tile .emoji{font-size:2.2em;line-height:1.2}
+#lucky-score-arcade-v9 .ar-tile .num{font-weight:500}
+#lucky-score-arcade-v9 .ar-tile[data-open=&quot;true&quot;]{background:linear-gradient(145deg,#157053,#0e493b);border-color:#41d8a9;box-shadow:none;opacity:1;animation:ar-flip .4s both}
+#lucky-score-arcade-v9 .ar-map{background:radial-gradient(ellipse at 40% 50%,#d7b874 0%,#b08a4c 51%,#294f6d 52%,#172f53 100%);border-radius:12px}
+#lucky-score-arcade-v9 .ar-map .ar-tile{background:linear-gradient(140deg,rgba(97,72,39,.88),rgba(56,38,25,.97));border-color:#e5cc91;box-shadow:0 4px 0 #352919}
+#lucky-score-arcade-v9 .ar-map .ar-tile[data-open=&quot;true&quot;]{background:linear-gradient(145deg,#926b17,#4a3913);border-color:#ffd66c}
+@keyframes ar-flip{0%{transform:scale(.78) rotateY(90deg)}75%{transform:scale(1.06)}100%{transform:scale(1)}}
+#lucky-score-arcade-v9 .ar-settings,#lucky-score-arcade-v9 .ar-actions,#lucky-score-arcade-v9 .ar-control{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+#lucky-score-arcade-v9 .ar-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:510px;width:100%;margin:auto}
+#lucky-score-arcade-v9 .ar-choices button{min-width:0}
+#lucky-score-arcade-v9 .ar-result{min-height:24px;text-align:center;font-weight:500}
+#lucky-score-arcade-v9 .ar-result.win{color:var(--green)}
+#lucky-score-arcade-v9 .ar-reward{position:absolute;top:27%;left:15%;right:15%;z-index:2;background:rgba(15,23,42,.92);border:1px solid #6d83b7;border-radius:16px;padding:15px;text-align:center;pointer-events:none;opacity:0;color:white}
+#lucky-score-arcade-v9 .ar-reward.show{animation:ar-reward 1.7s both}
+#lucky-score-arcade-v9 .ar-reward strong{font-size:2.6em;font-weight:500;color:#ffe082;line-height:1.3}
+@keyframes ar-reward{0%{opacity:0;transform:scale(.65)}14%{opacity:1;transform:scale(1.06)}25%,77%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.95)}}
+#lucky-score-arcade-v9 .ar-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#lucky-score-arcade-v9 .ar-confetti i{position:absolute;left:50%;top:72%;width:7px;height:9px;border-radius:2px;animation:ar-confetti 1.25s ease-out both}
+@keyframes ar-confetti{0%{transform:translate(0,0) rotate(0deg);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#lucky-score-arcade-v9 [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#lucky-score-arcade-v9 .ar-reward.show,#lucky-score-arcade-v9 .ar-tile[data-open=&quot;true&quot;],#lucky-score-arcade-v9 .ar-total.bump{animation:none}}
+@media(max-width:360px){#lucky-score-arcade-v9 .ar-grid{gap:6px;padding:9px}#lucky-score-arcade-v9 .ar-tile .emoji{font-size:1.8em}}
+
+#lucky-score-arcade-v9{--game-accent:#38bdf8;--stage:#0c2854}
+#lucky-score-arcade-v9[data-mode=&quot;box&quot;]{--game-accent:#fa75bd;--stage:#5a2167}
+#lucky-score-arcade-v9[data-mode=&quot;wheel&quot;]{--game-accent:#c084fc;--stage:#321568}
+#lucky-score-arcade-v9[data-mode=&quot;treasure&quot;]{--game-accent:#31d9a6;--stage:#075b67}
+#lucky-score-arcade-v9[data-mode=&quot;shot&quot;]{--game-accent:#ffad42;--stage:#145a83}
+#lucky-score-arcade-v9[data-mode=&quot;dice&quot;]{--game-accent:#32d9d9;--stage:#144b63}
+#lucky-score-arcade-v9 .ar-nav .ar-mode{--mode-color:#38bdf8;background:color-mix(in srgb,var(--mode-color) 14%,var(--card));border-color:color-mix(in srgb,var(--mode-color) 40%,var(--border));color:var(--foreground)}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;box&quot;]{--mode-color:#fa75bd}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;wheel&quot;]{--mode-color:#c084fc}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;treasure&quot;]{--mode-color:#31d9a6}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;shot&quot;]{--mode-color:#ffad42}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;dice&quot;]{--mode-color:#32d9d9}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[aria-pressed=&quot;true&quot;]{background:var(--mode-color);border-color:var(--mode-color);color:#102038;font-weight:500;box-shadow:0 3px 0 color-mix(in srgb,var(--mode-color) 65%,#182641)}
+#lucky-score-arcade-v9 .ar-game-title h3{color:color-mix(in srgb,var(--game-accent) 65%,var(--foreground));font-weight:500}
+#lucky-score-arcade-v9 .ar-stage{background:radial-gradient(ellipse at 45% 15%,color-mix(in srgb,var(--game-accent) 38%,var(--stage)),var(--stage) 75%)}
+#lucky-score-arcade-v9 .ar-actions .btn-primary{background:var(--game-accent);color:#102038;border-color:var(--game-accent)}
+#lucky-score-arcade-v9 .ar-control .btn[aria-pressed=&quot;true&quot;],#lucky-score-arcade-v9 .ar-choices .btn[aria-pressed=&quot;true&quot;]{background:var(--game-accent);color:#102038;border-color:var(--game-accent)}
+#lucky-score-arcade-v9 .ar-tile{background:linear-gradient(145deg,#e068bd,#9537ab 58%,#6c228c);border-color:#ffb4eb;box-shadow:0 5px 0 #6a237e,0 0 13px #f468bc36}
+#lucky-score-arcade-v9 .ar-tile:nth-child(3n+2){background:linear-gradient(145deg,#54bafa,#4c58d5 63%,#4032a3);border-color:#a3dcff;box-shadow:0 5px 0 #3834a1}
+#lucky-score-arcade-v9 .ar-tile:nth-child(3n){background:linear-gradient(145deg,#ffb65c,#f47768 58%,#b54089);border-color:#ffe4ae;box-shadow:0 5px 0 #a63d79}
+#lucky-score-arcade-v9 .ar-tile[data-open=&quot;true&quot;]{background:linear-gradient(140deg,#36c995,#0d8064);border-color:#a4ffe3;box-shadow:none;color:#fff}
+#lucky-score-arcade-v9 .ar-map{background:radial-gradient(ellipse at 45% 52%,#79da9d 0%,#49c189 41%,#ffde8c 47%,#4ec9dd 54%,#1988b9 100%);width:100%;border-radius:0}
+#lucky-score-arcade-v9 .ar-map .ar-tile{background:linear-gradient(140deg,#267e62,#12684e);border-color:#d9f5b2;box-shadow:0 4px 0 #0b4f47}
+#lucky-score-arcade-v9 .ar-map .ar-tile:nth-child(3n+2){background:linear-gradient(140deg,#51913d,#315c37);border-color:#e5f3b1}
+#lucky-score-arcade-v9 .ar-map .ar-tile:nth-child(3n){background:linear-gradient(140deg,#2eaaae,#166785);border-color:#adf4eb}
+#lucky-score-arcade-v9 .ar-map .ar-tile[data-open=&quot;true&quot;]{background:linear-gradient(140deg,#ffce54,#b97d20);border-color:#fff0b5;box-shadow:none;color:#332009}
+#lucky-score-arcade-v9 .ar-result.miss{color:var(--destructive)}
+
+
+#lucky-score-arcade-v9 .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;minus&quot;]{background:linear-gradient(150deg,#fc858c,#be3358 65%,#8b204d);border-color:#ffd0d6;color:#fff;box-shadow:none}
+#lucky-score-arcade-v9 .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;swap&quot;]{background:linear-gradient(150deg,#bca4ff,#7b51db 63%,#4930a1);border-color:#eadbff;color:#fff;box-shadow:none}
+#lucky-score-arcade-v9 .ar-reward.penalty strong{color:#ff9da7}
+#lucky-score-arcade-v9 .ar-reward.swap strong{color:#d8bbff;font-size:2.15em}
+
+#lucky-score-arcade-v9 .ar-map .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;rock&quot;]{background:linear-gradient(145deg,#8598a9,#46566d);border-color:#c9d7e6;color:#fff;box-shadow:none}
+#lucky-score-arcade-v9 .ar-map .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;minus&quot;]{background:linear-gradient(145deg,#e86e61,#9a2d4c);border-color:#ffd4c0;color:#fff;box-shadow:none}
+#lucky-score-arcade-v9 .ar-reward.rock strong{color:#c8d7e5}
+#lucky-score-arcade-v9 .ar-difficulty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:510px}
+#lucky-score-arcade-v9 .ar-difficulty .btn{white-space:normal;min-width:0;line-height:1.35}
+#lucky-score-arcade-v9 .ar-difficulty .btn[aria-pressed=&quot;true&quot;]{background:var(--game-accent);color:#102038;border-color:var(--game-accent)}
+
+#lucky-score-arcade-v9 .ar-stage{width:100%;max-width:580px;margin:auto}
+#lucky-score-arcade-v9 .ar-canvas{max-width:none;width:100%}
+#lucky-score-arcade-v9 .ar-choices,#lucky-score-arcade-v9 .ar-difficulty{max-width:580px}
+#lucky-score-arcade-v9 .ar-grid{width:100%;max-width:580px}
+#lucky-score-arcade-v9[data-mode=&quot;mine&quot;]{--game-accent:#8ae76b;--stage:#135445}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[data-game=&quot;mine&quot;]{--mode-color:#8ae76b}
+#lucky-score-arcade-v9 .ar-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lucky-score-arcade-v9 .ar-mine{grid-template-columns:repeat(4,minmax(0,1fr));padding:14px;gap:8px;background:linear-gradient(120deg,#1d806c,#14494d)}
+#lucky-score-arcade-v9 .ar-mine .ar-tile{aspect-ratio:1.08;background:linear-gradient(145deg,#48b28d,#21755e);border-color:#91dfb0;box-shadow:0 5px 0 #134f45;color:#fff}
+#lucky-score-arcade-v9 .ar-mine .ar-tile:nth-child(2n){background:linear-gradient(145deg,#6cbd67,#368c55);border-color:#b0e6a3}
+#lucky-score-arcade-v9 .ar-mine .ar-tile .num{font-size:.92em;text-align:center;font-variant-numeric:tabular-nums}
+#lucky-score-arcade-v9 .ar-mine .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;plus&quot;]{background:linear-gradient(135deg,#ffdf75,#b47d20);border-color:#fff0b5;box-shadow:none;color:#392308}
+#lucky-score-arcade-v9 .ar-mine .ar-tile[data-open=&quot;true&quot;][data-kind=&quot;bomb&quot;]{background:linear-gradient(145deg,#ef8976,#b92c43);border-color:#ffc6bb;box-shadow:none;color:#fff}
+#lucky-score-arcade-v9 .ar-reward.bomb strong{color:#ffad9b;font-size:1.8em}
+#lucky-score-arcade-v9 .ar-stage.boom{animation:ar-boom .42s ease both}
+@keyframes ar-boom{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(max-width:440px){#lucky-score-arcade-v9 .ar-nav{grid-template-columns:repeat(3,minmax(0,1fr))}#lucky-score-arcade-v9 .ar-mine{gap:5px;padding:9px}}
+@media(prefers-reduced-motion:reduce){#lucky-score-arcade-v9 .ar-stage.boom{animation:none}}
+&lt;/style&gt;&lt;style&gt;
+:root{color-scheme:light;--foreground:#19243d;--card:#fff;--border:#d7dfec;--green:#087b48;--destructive:#b92342;font-family:system-ui,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0;background:#f7f9fc}
+body{padding:12px 16px 16px;font-size:15px}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #426ee5;outline-offset:3px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+.btn{min-height:34px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--foreground);padding:6px 10px;font-size:14px;font-weight:650;line-height:1.25}
+.btn:hover:not(:disabled){filter:brightness(.97)}
+.btn:disabled:not([data-open=&quot;true&quot;]){opacity:.70}
+.btn-primary{font-size:16px;padding:9px 18px;min-height:40px;font-weight:750}
+.btn-ghost{background:transparent}
+.form-check{display:inline-flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+.form-check input{width:16px;height:16px;accent-color:#4c6fdd;margin:0}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.ar-game-title h3{margin:0;font-size:19px;line-height:1.25}
+#lucky-score-arcade-v9 .ar-team{color:#19243d;position:relative;text-align:left;min-height:50px;transition:box-shadow .16s,border-color .16s}
+#lucky-score-arcade-v9 .ar-team[aria-pressed=&quot;true&quot;]{border-color:#2b87ff;box-shadow:inset 0 0 0 1.5px #2b87ff;background:#eaf4ff}
+#lucky-score-arcade-v9 .ar-team:nth-child(2)[aria-pressed=&quot;true&quot;]{border-color:#ff8a3b;box-shadow:inset 0 0 0 1.5px #ff8a3b;background:#fff3e6}
+#lucky-score-arcade-v9 .ar-team-name{font-weight:700}
+#lucky-score-arcade-v9 .ar-total{font-weight:750}
+#lucky-score-arcade-v9 .ar-tile .num{font-weight:700}
+#lucky-score-arcade-v9 .ar-stage{max-width:min(580px,max(280px,calc(110vh - 225px)))}
+#lucky-score-arcade-v9 .ar-difficulty{margin:auto}
+#lucky-score-arcade-v9 .ar-result{font-size:15px;min-height:20px;line-height:1.3}
+#lucky-score-arcade-v9 .ar-settings{justify-content:space-between}
+#lucky-score-arcade-v9 .ar-nav .ar-mode{background-color:#e8eef7}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[aria-pressed=&quot;true&quot;]{background-color:var(--mode-color)}
+#lucky-score-arcade-v9 .ar-stage{background-color:var(--stage)}
+@media(min-width:690px){#lucky-score-arcade-v9{max-width:760px;gap:8px}#lucky-score-arcade-v9 .ar-nav{grid-template-columns:repeat(7,minmax(0,1fr))}#lucky-score-arcade-v9 .ar-nav .ar-mode{padding:7px 3px;font-size:13px}}
+@media(max-width:480px){body{padding:10px}#lucky-score-arcade-v9 .ar-turn{font-size:13px}.ar-game-title h3{font-size:16px}#lucky-score-arcade-v9 .ar-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+&lt;/style&gt;
+
+&lt;style&gt;
+#lucky-score-arcade-v9{gap:10px}
+#lucky-score-arcade-v9 .ar-play{display:grid;gap:9px;align-content:start;min-width:0}
+#lucky-score-arcade-v9 .ar-play #ar-top:empty{display:none}
+#lucky-score-arcade-v9 .ar-game-title h3{color:#19243d;font-weight:750}
+#lucky-score-arcade-v9 .ar-team{min-height:60px;border-width:2px;border-color:#b7cbe6;background:#f3f8ff}
+#lucky-score-arcade-v9 .ar-team:nth-child(2){border-color:#e6c3a4;background:#fff8ef}
+#lucky-score-arcade-v9 .ar-team[aria-pressed=&quot;true&quot;]{border-color:#2b87ff;background:#e4f1ff}
+#lucky-score-arcade-v9 .ar-team:nth-child(2)[aria-pressed=&quot;true&quot;]{border-color:#ff8a3b;background:#fff0dc}
+#lucky-score-arcade-v9 .ar-total{font-size:clamp(24px,4vw,35px);font-weight:800;font-variant-numeric:tabular-nums}
+#lucky-score-arcade-v9 .ar-turn{font-weight:750;color:#1d4ed8;background:#e6efff;border:1px solid #afccff;padding:5px 10px;border-radius:99px}
+#lucky-score-arcade-v9[data-team=&quot;1&quot;] .ar-turn{color:#92400e;background:#fff1d9;border-color:#f5c48b}
+#lucky-score-arcade-v9 .ar-actions .btn-primary{font-weight:800;min-height:46px;padding:10px 20px;box-shadow:0 3px 0 #18304836}
+#lucky-score-arcade-v9 .ar-choices .btn,#lucky-score-arcade-v9 .ar-difficulty .btn{min-height:40px}
+#lucky-score-arcade-v9 .ar-nav .ar-mode{min-height:39px}
+#lucky-score-arcade-v9 .ar-nav .ar-mode[aria-pressed=&quot;true&quot;]{font-weight:800}
+#lucky-score-arcade-v9 .ar-board-info{text-align:center;background:#edf3f8;color:#334b65;padding:6px 10px;font-size:13px;font-weight:700;border-radius:9px}
+#lucky-score-arcade-v9 .ar-result{font-size:15px;font-weight:700;min-height:20px}
+#lucky-score-arcade-v9 .ar-side{display:grid;gap:10px;align-content:start}
+#lucky-score-arcade-v9 .ar-history{background:white;border:1px solid #d7dfec;border-radius:13px;padding:12px}
+#lucky-score-arcade-v9 .ar-history-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#lucky-score-arcade-v9 .ar-history-head h4{margin:0;color:#24334b;font-size:15px}
+#lucky-score-arcade-v9 .ar-history-head span{font-size:12px;color:#53657a;font-weight:700;white-space:nowrap}
+#lucky-score-arcade-v9 .ar-log-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #e8edf4;font-variant-numeric:tabular-nums}
+#lucky-score-arcade-v9 .ar-log-item strong{font-size:13px;color:#253b57}
+#lucky-score-arcade-v9 .ar-log-item small{display:block;color:#64748b;font-size:11px}
+#lucky-score-arcade-v9 .ar-log-pts{font-weight:800;font-size:15px;text-align:right;color:#536479;white-space:nowrap}
+#lucky-score-arcade-v9 .ar-log-pts.positive{color:#087b48}
+#lucky-score-arcade-v9 .ar-log-pts.negative{color:#b92342}
+#lucky-score-arcade-v9 .ar-empty{font-size:13px;color:#65748a;margin:0}
+#lucky-score-arcade-v9 .ar-settings{background:#fff;border:1px solid #d7dfec;border-radius:12px;padding:9px;justify-content:space-between}
+#lucky-score-arcade-v9 #ar-reset[data-armed=&quot;true&quot;]{background:#fef2f2;color:#a71d32;border-color:#e7a1aa}
+#lucky-score-arcade-v9 .ar-tile:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-2px)}
+#lucky-score-arcade-v9 .ar-tile:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#lucky-score-arcade-v9 .ar-mine .ar-tile .emoji{font-weight:800}
+@media(min-width:820px){#lucky-score-arcade-v9{max-width:940px;grid-template-columns:minmax(0,1fr) 230px;gap:12px}#lucky-score-arcade-v9 .ar-scoreboard,#lucky-score-arcade-v9 .ar-nav{grid-column:1/-1}#lucky-score-arcade-v9 .ar-play{grid-column:1}#lucky-score-arcade-v9 .ar-side{grid-column:2}#lucky-score-arcade-v9 .ar-stage{max-width:min(620px,max(300px,calc(110vh - 235px)))}#lucky-score-arcade-v9 .ar-settings{justify-content:flex-start}#lucky-score-arcade-v9 #ar-reset{width:100%}}
+@media(max-width:480px){#lucky-score-arcade-v9 .ar-total{font-size:24px}#lucky-score-arcade-v9 .ar-team{padding:8px 10px}#lucky-score-arcade-v9 .ar-turn{font-size:12px}#lucky-score-arcade-v9 .ar-stage{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#lucky-score-arcade-v9 .ar-reward.show{opacity:1;animation:none}#lucky-score-arcade-v9 .ar-tile{transition:none}}
+&lt;/style&gt;
+&lt;div class=&quot;ar-scoreboard&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;card ar-team&quot; id=&quot;ar-pick-a&quot; aria-label=&quot;Choose Team 1&#x27;s turn&quot; aria-pressed=&quot;true&quot;&gt;&lt;span class=&quot;ar-team-name&quot;&gt;&lt;span class=&quot;ar-dot&quot;&gt;&lt;/span&gt;Team 1&lt;/span&gt;&lt;span id=&quot;ar-a&quot; class=&quot;ar-total tabular-nums&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;card ar-team&quot; id=&quot;ar-pick-b&quot; aria-label=&quot;Choose Team 2&#x27;s turn&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;ar-team-name&quot;&gt;&lt;span class=&quot;ar-dot&quot;&gt;&lt;/span&gt;Team 2&lt;/span&gt;&lt;span id=&quot;ar-b&quot; class=&quot;ar-total tabular-nums&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ar-nav&quot; id=&quot;ar-nav&quot; role=&quot;group&quot; aria-label=&quot;Reward games&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ar-play&quot;&gt;&lt;div class=&quot;ar-game-title&quot;&gt;&lt;h3 id=&quot;ar-title&quot;&gt;🏓 Lucky Ball Drop&lt;/h3&gt;&lt;span class=&quot;ar-turn&quot; id=&quot;ar-turn&quot;&gt;Team 1&#x27;s turn&lt;/span&gt;&lt;/div&gt;
+&lt;div id=&quot;ar-top&quot;&gt;&lt;/div&gt;&lt;div id=&quot;ar-board-info&quot; class=&quot;ar-board-info&quot; hidden&gt;&lt;/div&gt;
+&lt;div class=&quot;ar-stage&quot; id=&quot;ar-stage&quot;&gt;
+  &lt;canvas id=&quot;ar-canvas&quot; class=&quot;ar-canvas&quot; width=&quot;720&quot; height=&quot;604&quot; role=&quot;img&quot; aria-label=&quot;Arcade game animation&quot;&gt;&lt;/canvas&gt;
+  &lt;div id=&quot;ar-grid&quot; class=&quot;ar-grid&quot; hidden&gt;&lt;/div&gt;
+  &lt;div class=&quot;ar-reward&quot; id=&quot;ar-reward&quot; aria-hidden=&quot;true&quot;&gt;&lt;div id=&quot;ar-reward-label&quot;&gt;Nice!&lt;/div&gt;&lt;strong id=&quot;ar-reward-points&quot;&gt;+50&lt;/strong&gt;&lt;/div&gt;
+  &lt;div id=&quot;ar-confetti&quot; class=&quot;ar-confetti&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;ar-result&quot; id=&quot;ar-result&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ar-actions&quot; id=&quot;ar-actions&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;aside class=&quot;ar-side&quot;&gt;&lt;section class=&quot;ar-history&quot;&gt;&lt;div class=&quot;ar-history-head&quot;&gt;&lt;h4&gt;Recent turns&lt;/h4&gt;&lt;span id=&quot;ar-round-count&quot;&gt;0 rounds&lt;/span&gt;&lt;/div&gt;&lt;div id=&quot;ar-history-list&quot; aria-live=&quot;polite&quot;&gt;&lt;p class=&quot;ar-empty&quot;&gt;No rounds played yet.&lt;/p&gt;&lt;/div&gt;&lt;/section&gt;&lt;div class=&quot;ar-settings&quot;&gt;
+  &lt;label class=&quot;form-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ar-sound&quot; class=&quot;form-check-input&quot; checked&gt;&lt;span class=&quot;form-check-label&quot;&gt;🔊 Sound&lt;/span&gt;&lt;/label&gt;
+  &lt;label class=&quot;form-check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;ar-fast&quot; class=&quot;form-check-input&quot;&gt;&lt;span&gt;⚡ Fast rounds&lt;/span&gt;&lt;/label&gt;&lt;button type=&quot;button&quot; id=&quot;ar-reset&quot; class=&quot;btn btn-ghost&quot;&gt;Reset scores&lt;/button&gt;
+&lt;/div&gt;&lt;/aside&gt;
+&lt;script&gt;
+(()=&gt;{
+ const root=document.getElementById(&#x27;lucky-score-arcade-v9&#x27;),get=id=&gt;root.querySelector(&#x27;#&#x27;+id);
+ const canvas=get(&#x27;ar-canvas&#x27;),c=canvas.getContext(&#x27;2d&#x27;),W=360,H=302;
+ c.scale(2,2);
+ const games=[[&#x27;ball&#x27;,&#x27;🏓&#x27;,&#x27;Ball Drop&#x27;,&#x27;Lucky Ball Drop&#x27;],[&#x27;box&#x27;,&#x27;🎁&#x27;,&#x27;Boxes&#x27;,&#x27;Mystery Boxes&#x27;],[&#x27;wheel&#x27;,&#x27;🎡&#x27;,&#x27;Wheel&#x27;,&#x27;Lucky Wheel&#x27;],[&#x27;treasure&#x27;,&#x27;🏝️&#x27;,&#x27;Treasure&#x27;,&#x27;Treasure Hunt&#x27;],[&#x27;shot&#x27;,&#x27;🏀&#x27;,&#x27;Shot&#x27;,&#x27;Lucky Shot&#x27;],[&#x27;dice&#x27;,&#x27;🎲&#x27;,&#x27;Dice&#x27;,&#x27;Lucky Dice&#x27;],[&#x27;mine&#x27;,&#x27;💣&#x27;,&#x27;Minefield&#x27;,&#x27;Defuse the Minefield&#x27;]];
+ const palette=[&#x27;#25c9ff&#x27;,&#x27;#ff9f37&#x27;,&#x27;#b99aff&#x27;,&#x27;#39e6ae&#x27;,&#x27;#ffdc4b&#x27;,&#x27;#ff6cbb&#x27;,&#x27;#649eff&#x27;,&#x27;#ff7c68&#x27;];
+ const scores=[0,0],nav=[],buttons=[],history=[],reduce=window.matchMedia&amp;&amp;window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+ let team=0,mode=&#x27;mine&#x27;,busy=false,anim=0,ballFxRaf=0,fxTimer=0,audio=null,lastPing=0,playId=0,roundNo=0,beforeScores=[0,0],resetArmed=false,resetTimer=0;
+ const shotBags=()=&gt;Array.from({length:2},()=&gt;Array.from({length:3},()=&gt;({h:0,m:0,streak:0})));
+ const hoopBags=()=&gt;Array.from({length:2},()=&gt;Array.from({length:3},()=&gt;({hit:[],miss:[]})));
+ const state={ball:{selected:2,hit:-1,b:null,trail:[],sparks:[],slow:false,landingFx:null,slots:[]},wheel:{angle:0,hit:-1},shot:{difficulty:0,hit:-1,miss:-1,ball:{x:180,y:258},trail:[],bags:shotBags(),hoopBags:hoopBags(),lastTarget:null,lastOutcome:null},dice:{faces:[1,1],rolling:false,hasRoll:false},box:{values:[],opened:[]},treasure:{values:[],opened:[]},mine:{values:[],opened:[],layoutBag:[],lastLayout:null}};
+ const rand=n=&gt;Math.floor(Math.random()*n),clamp=(n,a,b)=&gt;Math.max(a,Math.min(b,n)),mod=(n,m)=&gt;(n%m+m)%m;
+ const shuffle=a=&gt;{a=[...a];for(let i=a.length-1;i&gt;0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+ const startXs=[52,116,180,244,308],wheelValues=[20,50,30,80,100,40,60,150],shotValues=[30,70,130],shotChance=[.80,.70,.60],shotBonus=[0,10,20];
+ function randomBallSlots(){
+  const s=state.ball,old=s.slots.join(&#x27;,&#x27;),groups=[[10,20,30],[40,50],[60,70],[80,90],[100,110],[120,130],[150]];
+  const positives=shuffle(groups.map(g=&gt;g[rand(g.length)])),neg=shuffle([-10,-20]),penaltyPositions=shuffle([1,3,5,7]).slice(0,2);
+  const next=Array.from({length:9},(_,i)=&gt;penaltyPositions.includes(i)?neg.pop():positives.pop());
+  if(next.join(&#x27;,&#x27;)===old){const a=next.findIndex(v=&gt;v&gt;0),b=next.findIndex((v,i)=&gt;v&gt;0&amp;&amp;i!==a);[next[a],next[b]]=[next[b],next[a]]}
+  s.slots=next;return next;
+ }
+ const pegs=[];for(let r=0;r&lt;6;r++){(r%2===0?[40,96,152,208,264,320]:[12,68,124,180,236,292,348]).forEach(x=&gt;pegs.push({x,y:42+r*39,flash:0}))}
+ const scTeam=()=&gt;team?&#x27;Team 2&#x27;:&#x27;Team 1&#x27;,teamColor=()=&gt;team?&#x27;#ff9949&#x27;:&#x27;#44a9ff&#x27;;
+ const ms=n=&gt;Math.round(n*(get(&#x27;ar-fast&#x27;).checked?.62:1));
+ const number=n=&gt;n.toLocaleString(&#x27;en-US&#x27;);
+ const signed=n=&gt;n&lt;0?&#x27;−&#x27;+number(-n):n&gt;0?&#x27;+&#x27;+number(n):&#x27;0&#x27;;
+ function audioReady(){if(!get(&#x27;ar-sound&#x27;).checked)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state===&#x27;suspended&#x27;)audio.resume().catch(()=&gt;{})}catch(e){}}
+ function tone(f0,f1,dur,vol=.06,delay=0,kind=&#x27;triangle&#x27;){
+  if(!get(&#x27;ar-sound&#x27;).checked||!audio||audio.state!==&#x27;running&#x27;)return;
+  try{const at=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type=kind;o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),at+dur*.9);g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(vol,at+.008);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+dur+.02)}catch(e){}
+ }
+ function clickSound(){tone(650,900,.065,.045)}
+ function ping(){if(!audio||audio.currentTime-lastPing&lt;.055)return;lastPing=audio.currentTime;let f=620+Math.random()*800;tone(f,f*.72,.075,.055)}
+ function rewardSound(n){tone(160,62,.16,.1,0,&#x27;sine&#x27;);tone(420,1100,.23,.07,.12);tone(950,1550,.23,.06,.25,&#x27;sine&#x27;);if(n&gt;=150){tone(720,2200,.45,.07,.37);tone(1800,2800,.22,.045,.55,&#x27;sine&#x27;)}}
+ function confetti(n){
+  const cont=get(&#x27;ar-confetti&#x27;);cont.replaceChildren();
+  for(let i=0;i&lt;(reduce?0:n&gt;=150?48:24);i++){const el=document.createElement(&#x27;i&#x27;),ang=Math.random()*Math.PI*2,dist=80+Math.random()*185;el.style.background=palette[i%palette.length];el.style.setProperty(&#x27;--x&#x27;,Math.cos(ang)*dist+&#x27;px&#x27;);el.style.setProperty(&#x27;--y&#x27;,(Math.sin(ang)*dist-65)+&#x27;px&#x27;);el.style.setProperty(&#x27;--r&#x27;,(Math.random()*720-360)+&#x27;deg&#x27;);el.style.animationDelay=(Math.random()*.12)+&#x27;s&#x27;;cont.appendChild(el)}
+  const pop=get(&#x27;ar-reward&#x27;);pop.classList.remove(&#x27;penalty&#x27;,&#x27;swap&#x27;,&#x27;rock&#x27;,&#x27;bomb&#x27;);get(&#x27;ar-reward-label&#x27;).textContent=n&gt;=150?&#x27;🎉 JACKPOT!&#x27;:n&gt;=80?&#x27;Great reward!&#x27;:&#x27;Nice!&#x27;;get(&#x27;ar-reward-points&#x27;).textContent=&#x27;+&#x27;+n;pop.classList.remove(&#x27;show&#x27;);void pop.offsetWidth;pop.classList.add(&#x27;show&#x27;);
+  clearTimeout(fxTimer);fxTimer=setTimeout(()=&gt;{cont.replaceChildren();pop.classList.remove(&#x27;show&#x27;)},1750);
+ }
+ function specialOverlay(kind,title,amount){
+  clearTimeout(fxTimer);const pop=get(&#x27;ar-reward&#x27;);pop.classList.remove(&#x27;show&#x27;,&#x27;penalty&#x27;,&#x27;swap&#x27;,&#x27;rock&#x27;,&#x27;bomb&#x27;);pop.classList.add(kind);get(&#x27;ar-reward-label&#x27;).textContent=title;get(&#x27;ar-reward-points&#x27;).textContent=amount;void pop.offsetWidth;pop.classList.add(&#x27;show&#x27;);fxTimer=setTimeout(()=&gt;pop.classList.remove(&#x27;show&#x27;,&#x27;penalty&#x27;,&#x27;swap&#x27;,&#x27;rock&#x27;,&#x27;bomb&#x27;),1750);
+ }
+ function result(s,win=false,miss=false){get(&#x27;ar-result&#x27;).textContent=s;get(&#x27;ar-result&#x27;).classList.toggle(&#x27;win&#x27;,win);get(&#x27;ar-result&#x27;).classList.toggle(&#x27;miss&#x27;,miss)}
+ function renderHistory(){
+  get(&#x27;ar-round-count&#x27;).textContent=roundNo+&#x27; &#x27;+(roundNo===1?&#x27;round&#x27;:&#x27;rounds&#x27;);
+  const list=get(&#x27;ar-history-list&#x27;);list.replaceChildren();
+  if(!history.length){const p=document.createElement(&#x27;p&#x27;);p.className=&#x27;ar-empty&#x27;;p.textContent=&#x27;No rounds played yet.&#x27;;list.appendChild(p);return}
+  history.forEach(entry=&gt;{
+   const row=document.createElement(&#x27;div&#x27;);row.className=&#x27;ar-log-item&#x27;;
+   const info=document.createElement(&#x27;div&#x27;),heading=document.createElement(&#x27;strong&#x27;),detail=document.createElement(&#x27;small&#x27;),points=document.createElement(&#x27;span&#x27;);
+   heading.textContent=&#x27;#&#x27;+entry.round+&#x27; · &#x27;+entry.team;detail.textContent=entry.game;info.appendChild(heading);info.appendChild(detail);
+   points.className=&#x27;ar-log-pts&#x27;+(entry.delta&gt;0?&#x27; positive&#x27;:entry.delta&lt;0?&#x27; negative&#x27;:&#x27;&#x27;);points.textContent=entry.swap?&#x27;⇄ &#x27;+signed(entry.delta):signed(entry.delta);points.setAttribute(&#x27;title&#x27;,entry.result);
+   row.appendChild(info);row.appendChild(points);list.appendChild(row);
+  });
+ }
+ function boardInfo(){
+  const info=get(&#x27;ar-board-info&#x27;),s=state[mode],tileMode=[&#x27;box&#x27;,&#x27;treasure&#x27;,&#x27;mine&#x27;].includes(mode);
+  info.hidden=!tileMode;if(!tileMode)return;
+  const unopened=s.opened.filter(x=&gt;!x).length;
+  const left=mode===&#x27;mine&#x27;?s.values.filter((v,i)=&gt;v===&#x27;bomb&#x27;&amp;&amp;!s.opened[i]).length:0;
+  info.textContent=unopened+&#x27;/&#x27;+s.values.length+&#x27; unopened&#x27;+(mode===&#x27;mine&#x27;?&#x27; · ⭐ &#x27;+(unopened-left)+&#x27; safe · 💣 &#x27;+left+&#x27; hidden&#x27;:&#x27;&#x27;)+(unopened===0?&#x27; · New board available&#x27;:&#x27;&#x27;);
+ }
+ function disarmReset(){resetArmed=false;clearTimeout(resetTimer);const b=get(&#x27;ar-reset&#x27;);b.dataset.armed=&#x27;false&#x27;;b.textContent=&#x27;Reset scores&#x27;}
+ function finishRound(swap=false){
+  const label=scTeam(),delta=scores[team]-beforeScores[team],game=games.find(g=&gt;g[0]===mode)[2];
+  history.unshift({round:++roundNo,team:label,game,delta,swap,result:get(&#x27;ar-result&#x27;).textContent});
+  if(history.length&gt;5)history.pop();
+  busy=false;team=1-team;sync();renderHistory();
+ }
+ function sync(){root.setAttribute(&#x27;data-team&#x27;,String(team));get(&#x27;ar-a&#x27;).textContent=number(scores[0]);get(&#x27;ar-b&#x27;).textContent=number(scores[1]);get(&#x27;ar-fast&#x27;).disabled=busy;boardInfo();nav.forEach((b,i)=&gt;{b.disabled=busy;b.setAttribute(&#x27;aria-pressed&#x27;,String(games[i][0]===mode))});buttons.forEach(b=&gt;b.disabled=busy||b.dataset.open===&#x27;true&#x27;);get(&#x27;ar-turn&#x27;).textContent=(busy?&#x27;Playing: &#x27;:&#x27;Next: &#x27;)+scTeam();get(&#x27;ar-reset&#x27;).disabled=busy;
+  [get(&#x27;ar-pick-a&#x27;),get(&#x27;ar-pick-b&#x27;)].forEach((b,i)=&gt;{b.disabled=busy;b.setAttribute(&#x27;aria-pressed&#x27;,String(i===team))});
+  if(window.parent!==window)window.parent.postMessage({type:&#x27;u6-reward-status&#x27;,busy,scores:[...scores],team,mode},&#x27;*&#x27;);
+ }
+ function begin(){if(busy)return false;disarmReset();clearTimeout(fxTimer);audioReady();beforeScores=[...scores];busy=true;playId++;get(&#x27;ar-reward&#x27;).classList.remove(&#x27;show&#x27;);get(&#x27;ar-confetti&#x27;).replaceChildren();sync();return true}
+ function award(n,reason=&#x27;Almost!&#x27;){if(!busy)return;const label=scTeam();scores[team]+=n;const target=get(team?&#x27;ar-b&#x27;:&#x27;ar-a&#x27;);target.textContent=scores[team];if(n&gt;0){target.classList.remove(&#x27;bump&#x27;);void target.offsetWidth;target.classList.add(&#x27;bump&#x27;);rewardSound(n);confetti(n);result((n&gt;=150?&#x27;🎉 JACKPOT! &#x27;:&#x27;&#x27;)+label+&#x27; +&#x27;+n+&#x27; points!&#x27;,true)}else{tone(290,120,.32,.08,0,&#x27;triangle&#x27;);specialOverlay(&#x27;penalty&#x27;,reason,&#x27;0&#x27;);result(reason+&#x27; &#x27;+label+&#x27; — 0 points.&#x27;,false,true)}finishRound()}
+ function applyTileReward(v){
+  if(!busy)return;
+  if(typeof v===&#x27;number&#x27;&amp;&amp;v&gt;=0){award(v);return}
+  const teamName=scTeam(),a=get(&#x27;ar-a&#x27;),b=get(&#x27;ar-b&#x27;);
+  if(v===&#x27;bomb&#x27;){
+   tone(120,42,.30,.12,0,&#x27;sawtooth&#x27;);tone(280,90,.23,.07,.08,&#x27;triangle&#x27;);const stage=get(&#x27;ar-stage&#x27;);stage.classList.remove(&#x27;boom&#x27;);void stage.offsetWidth;stage.classList.add(&#x27;boom&#x27;);setTimeout(()=&gt;stage.classList.remove(&#x27;boom&#x27;),450);specialOverlay(&#x27;bomb&#x27;,&#x27;💥 BOMB!&#x27;,&#x27;MISS TURN&#x27;);result(teamName+&#x27; hit a bomb! Miss turn — 0 points.&#x27;,false,true);
+  }else if(v===&#x27;rock&#x27;){
+   tone(180,52,.26,.10,0,&#x27;sine&#x27;);specialOverlay(&#x27;rock&#x27;,&#x27;🪨 Just a rock!&#x27;,&#x27;0&#x27;);result(teamName+&#x27; found a rock! 0 points.&#x27;,false,true);
+  }else if(v===&#x27;swap&#x27;){
+   const oldA=scores[0],oldB=scores[1];[scores[0],scores[1]]=[oldB,oldA];a.textContent=scores[0];b.textContent=scores[1];
+   for(const el of [a,b]){el.classList.remove(&#x27;bump&#x27;);void el.offsetWidth;el.classList.add(&#x27;bump&#x27;)}
+   tone(340,1100,.25,.08,0,&#x27;triangle&#x27;);tone(1100,340,.25,.08,.25,&#x27;triangle&#x27;);
+   specialOverlay(&#x27;swap&#x27;,&#x27;🔄 SWAP SCORES!&#x27;,&#x27;1 ⇄ 2&#x27;);result(&#x27;Scores swapped! Team 1: &#x27;+number(oldA)+&#x27; → &#x27;+number(scores[0])+&#x27; · Team 2: &#x27;+number(oldB)+&#x27; → &#x27;+number(scores[1]),true);
+  }else{
+   const old=scores[team];scores[team]=Math.max(0,old+v);const lost=old-scores[team],target=team?b:a;
+   target.textContent=scores[team];target.classList.remove(&#x27;bump&#x27;);void target.offsetWidth;target.classList.add(&#x27;bump&#x27;);
+   tone(320,95,.38,.09,0,&#x27;triangle&#x27;);specialOverlay(&#x27;penalty&#x27;,&#x27;💣 PENALTY&#x27;,signed(-lost));
+   result(teamName+&#x27; — &#x27;+(lost?&#x27;−&#x27;+lost+&#x27; points!&#x27;:&#x27;0 points to deduct&#x27;)+(lost&lt;Math.abs(v)?&#x27; (minimum score: 0)&#x27;:&#x27;&#x27;),false,true);
+  }
+  finishRound(v===&#x27;swap&#x27;);
+ }
+ function makeBtn(label,fn,parent,primary=false){const el=document.createElement(&#x27;button&#x27;);el.type=&#x27;button&#x27;;el.className=&#x27;btn&#x27;+(primary?&#x27; btn-primary&#x27;:&#x27;&#x27;);el.textContent=label;el.addEventListener(&#x27;click&#x27;,fn);parent.appendChild(el);buttons.push(el);return el}
+ function roundRect(x,y,w,h,r,fill,stroke){c.beginPath();if(typeof c.roundRect===&#x27;function&#x27;)c.roundRect(x,y,w,h,r);else{const q=Math.max(0,Math.min(r,w/2,h/2));c.moveTo(x+q,y);c.arcTo(x+w,y,x+w,y+h,q);c.arcTo(x+w,y+h,x,y+h,q);c.arcTo(x,y+h,x,y,q);c.arcTo(x,y,x+w,y,q);c.closePath()}if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke()}}
+ function circle(x,y,r,fill,stroke,l=1){c.beginPath();c.arc(x,y,r,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=l;c.stroke()}}
+ function text(s,x,y,size=14,color=&#x27;#f2f5ff&#x27;,align=&#x27;center&#x27;,font=&#x27;500&#x27;){c.font=font+&#x27; &#x27;+size+&#x27;px system-ui,sans-serif&#x27;;c.fillStyle=color;c.textAlign=align;c.textBaseline=&#x27;middle&#x27;;c.fillText(s,x,y)}
+ function line(x1,y1,x2,y2,color,width=1){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+ function clear(bg=&#x27;#121a33&#x27;,to=null){c.clearRect(0,0,W,H);if(to){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,bg);g.addColorStop(1,to);c.fillStyle=g}else c.fillStyle=bg;c.fillRect(0,0,W,H)}
+ function drawBallFace(x,y,r,color){const g=c.createRadialGradient(x-r*.3,y-r*.4,1,x,y,r);g.addColorStop(0,&#x27;#e6f3ff&#x27;);g.addColorStop(.25,color);g.addColorStop(1,color===&#x27;#ff9949&#x27;?&#x27;#b54d15&#x27;:&#x27;#1359bd&#x27;);circle(x,y,r,g,&#x27;#f3f8ff&#x27;,1);circle(x-r*.25,y-r*.3,r*.16,&#x27;rgba(255,255,255,.75)&#x27;)}
+ function drawBall(){
+  const s=state.ball;clear(&#x27;#0784be&#x27;,&#x27;#2532a6&#x27;);roundRect(4,4,352,294,12,&#x27;#153b76&#x27;,&#x27;#65c7fc&#x27;);
+  startXs.forEach((x,i)=&gt;{roundRect(x-20,7,40,23,7,i===s.selected?&#x27;#27b8ef&#x27;:&#x27;#23599a&#x27;,i===s.selected?&#x27;#ccf6ff&#x27;:&#x27;#8ac2f9&#x27;);text(&#x27;&#x27;+(i+1),x,18,13,&#x27;#fff&#x27;)});
+  s.slots.forEach((v,i)=&gt;{
+   const active=s.hit===i,negative=v&lt;0,x=i*40+2,base=negative?&#x27;#a33655&#x27;:v===150?&#x27;#efbf38&#x27;:v&gt;=100?&#x27;#e59b46&#x27;:v&gt;=80?&#x27;#8464d5&#x27;:v&gt;=60?&#x27;#22a3ac&#x27;:&#x27;#2c8bdb&#x27;;
+   const fill=active?(negative?&#x27;#e64d71&#x27;:&#x27;#29a77e&#x27;):base;
+   c.save();if(active){c.shadowColor=negative?&#x27;#ff758c&#x27;:&#x27;#7bffd6&#x27;;c.shadowBlur=12+8*(s.landingFx?1-s.landingFx.t:0)}
+   roundRect(x,249,36,49,5,fill,active?(negative?&#x27;#ffd1d8&#x27;:&#x27;#c5ffed&#x27;):&#x27;rgba(255,255,255,.42)&#x27;);c.restore();
+   roundRect(x+2,278,32,18,3,negative?&#x27;#5d1733&#x27;:&#x27;#142c50&#x27;);
+   if(i&gt;0)line(i*40,232,i*40,275,&#x27;#8495ba&#x27;,1.8);
+   c.save();c.font=&#x27;700 12.5px ui-monospace, SFMono-Regular, Consolas, monospace&#x27;;c.textAlign=&#x27;center&#x27;;c.textBaseline=&#x27;middle&#x27;;c.fillStyle=negative?&#x27;#ffccd4&#x27;:v===150?&#x27;#ffdf70&#x27;:&#x27;#ffffff&#x27;;c.fillText((negative?&#x27;−&#x27;:&#x27;+&#x27;)+Math.abs(v),20+i*40,287);c.restore();
+  });
+  pegs.forEach(p=&gt;{if(p.flash&gt;0){circle(p.x,p.y,9,&#x27;rgba(255,214,91,.22)&#x27;);circle(p.x,p.y,5.2,&#x27;#ffe17f&#x27;)}else {circle(p.x,p.y,6.4,&#x27;rgba(62,195,255,.19)&#x27;);circle(p.x,p.y,4.2,&#x27;#98dcfc&#x27;,&#x27;#e6f8ff&#x27;,.65)}});
+  if(s.trail.length&gt;1){c.beginPath();s.trail.forEach((p,i)=&gt;i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.strokeStyle=s.b.color;c.globalAlpha=.28;c.lineWidth=4;c.lineCap=&#x27;round&#x27;;c.stroke();c.globalAlpha=1}
+  s.sparks.forEach(p=&gt;{c.globalAlpha=Math.max(0,p.life/.24);circle(p.x,p.y,p.r,&#x27;#ffe58c&#x27;);c.globalAlpha=1});
+  const b=s.b||{x:startXs[s.selected],y:18,color:teamColor()};drawBallFace(b.x,b.y,8,b.color);
+  if(s.landingFx){
+   const f=s.landingFx,p=f.t,slotX=f.idx*40+20,x=clamp(slotX,37,323),y=244-48*p,opacity=p&lt;.72?1:clamp((1-p)/.28,0,1);
+   c.save();c.globalAlpha=opacity;const hue=f.negative?&#x27;#ff9aa9&#x27;:&#x27;#8fffe2&#x27;;
+   // A pulse radiates directly from the landing slot, not from the centre.
+   circle(slotX,263,12+31*p,null,f.negative?&#x27;#ff8a98&#x27;:&#x27;#83ffdb&#x27;,3*(1-p)+.6);
+   c.strokeStyle=&#x27;#10294e&#x27;;c.lineWidth=5;c.lineJoin=&#x27;round&#x27;;c.textAlign=&#x27;center&#x27;;c.textBaseline=&#x27;middle&#x27;;c.font=&#x27;700 23px system-ui,sans-serif&#x27;;
+   c.strokeText(f.label,x,y);c.fillStyle=hue;c.fillText(f.label,x,y);c.restore();
+  }
+ }
+ function cancelBallLanding(){cancelAnimationFrame(ballFxRaf);state.ball.landingFx=null}
+ function startBallLanding(idx,points){
+  cancelBallLanding();const s=state.ball,amount=points&lt;0?Math.min(scores[team],Math.abs(points)):points;
+  s.landingFx={idx,negative:points&lt;0,label:points&lt;0?(amount?&#x27;−&#x27;+amount:&#x27;0&#x27;):&#x27;+&#x27;+amount,t:0};
+  drawBall();let started=0;
+  function tick(now){if(mode!==&#x27;ball&#x27;||!s.landingFx)return;if(!started)started=now;s.landingFx.t=clamp((now-started)/940,0,1);if(s.landingFx.t&gt;=1){s.landingFx=null;drawBall();return}drawBall();ballFxRaf=requestAnimationFrame(tick)}
+  ballFxRaf=requestAnimationFrame(tick);
+ }
+ function resetBallPreview(){cancelBallLanding();const s=state.ball;if(!s.slots.length)randomBallSlots();s.hit=-1;s.trail=[];s.sparks=[];s.b={x:startXs[s.selected],y:18,color:teamColor()};pegs.forEach(p=&gt;p.flash=0);drawBall()}
+ function runBall(){
+  if(!begin())return;
+  cancelBallLanding();const s=state.ball;const slotValues=randomBallSlots(),idx=rand(slotValues.length),targetX=idx*40+20,startX=startXs[s.selected];
+  s.hit=-1;s.trail=[];s.sparks=[];s.b={x:startX,y:18,color:teamColor()};pegs.forEach(p=&gt;p.flash=0);
+  tone(290,1000,.18);result(&#x27;Watch the ball bounce…&#x27;);
+  // Each slot is equally likely. The path is animated through six visible peg contacts,
+  // then the ball drops directly into its randomly selected slot with no collision loop.
+  const route=[{x:startX,y:18,peg:null}],duration=s.slow?3800:ms(2180);
+  let lastX=startX;
+  for(let row=0;row&lt;6;row++){
+   const goal=startX+(targetX-startX)*(row+1)/7+(row&lt;5?(Math.random()-.5)*50:0);
+   const rowPegs=pegs.filter(p=&gt;p.y===42+row*39);
+   const candidates=[...rowPegs].sort((a,b)=&gt;(Math.abs(a.x-goal)+.2*Math.abs(a.x-lastX))-(Math.abs(b.x-goal)+.2*Math.abs(b.x-lastX)));
+   const p=row&lt;4&amp;&amp;Math.random()&lt;.19&amp;&amp;Math.abs(candidates[1].x-lastX)&lt;92?candidates[1]:candidates[0];
+   let direction=Math.sign((row===5?targetX:goal)-p.x);if(!direction)direction=Math.random()&lt;.5?-1:1;
+   const x=clamp(p.x+direction*9,13,347);
+   route.push({x,y:p.y-7,peg:p,dir:direction});lastX=x;
+  }
+  route.push({x:targetX,y:246,peg:null,dir:0},{x:targetX,y:266,peg:null,dir:0});
+  const times=[0,.095,.23,.365,.50,.635,.77,.92,1];
+  let start=0,previous=0,lastContact=0;
+  function frame(now){
+   if(!busy)return;if(!start){start=now;previous=now}
+   const dt=Math.min(.05,(now-previous)/1000);previous=now;const t=clamp((now-start)/duration,0,1);
+   pegs.forEach(p=&gt;p.flash=Math.max(0,p.flash-dt*5));
+   let k=0;while(k&lt;times.length-2&amp;&amp;t&gt;=times[k+1])k++;
+   // Sound and sparks are emitted at each contact exactly once.
+   while(lastContact&lt;k){lastContact++;const p=route[lastContact].peg;if(p){p.flash=1;ping();if(!reduce)for(let j=0;j&lt;6;j++){let a=Math.random()*Math.PI*2,v=35+Math.random()*85;s.sparks.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:1.2+Math.random()*1.3,life:.24})}}}
+   const a=route[k],b=route[k+1],u=clamp((t-times[k])/(times[k+1]-times[k]),0,1),bend=k&lt;6?(a.dir||Math.sign(b.x-a.x))*8:0;
+   s.b.x=clamp(a.x+(b.x-a.x)*u+bend*Math.sin(Math.PI*u),13,347);
+   s.b.y=a.y+(b.y-a.y)*u-(k&lt;6?8*Math.sin(Math.PI*u):0);
+   s.sparks=s.sparks.filter(p=&gt;{p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return p.life&gt;0});
+   if(!reduce){s.trail.push({x:s.b.x,y:s.b.y});if(s.trail.length&gt;18)s.trail.shift()}
+   if(t&gt;=1){s.hit=idx;s.b.x=targetX;s.b.y=266;s.trail=[];s.sparks=[];pegs.forEach(p=&gt;p.flash=0);startBallLanding(idx,slotValues[idx]);applyTileReward(slotValues[idx]);return}
+   drawBall();anim=requestAnimationFrame(frame)
+  }
+  anim=requestAnimationFrame(frame);
+ }
+ const choose=(values,selected,fn,parent)=&gt;values.map((label,i)=&gt;{const b=makeBtn(label,()=&gt;{if(busy)return;audioReady();clickSound();fn(i)},parent);b.setAttribute(&#x27;aria-pressed&#x27;,String(i===selected));return b});
+ function drawWheel(){
+  const s=state.wheel,step=Math.PI*2/wheelValues.length;clear(&#x27;#7a32b7&#x27;,&#x27;#24217d&#x27;);const x=180,y=151,r=130;
+  circle(x,y,138,&#x27;#3c257e&#x27;,&#x27;#f1b5fb&#x27;,3);for(let i=0;i&lt;24;i++){let a=i*Math.PI/12;circle(x+Math.cos(a)*134,y+Math.sin(a)*134,2.1,i%2?&#x27;#ffe58d&#x27;:&#x27;#e9c5ff&#x27;)}
+  for(let i=0;i&lt;wheelValues.length;i++){let a=-Math.PI/2+i*step+s.angle; c.beginPath();c.moveTo(x,y);c.arc(x,y,r,a,a+step);c.closePath();c.fillStyle=palette[i%palette.length];c.fill();c.strokeStyle=s.hit===i?&#x27;#ffef83&#x27;:&#x27;#f4eefd&#x27;;c.lineWidth=s.hit===i?5:1.5;c.stroke();const mid=a+step/2,xx=x+Math.cos(mid)*92,yy=y+Math.sin(mid)*92;text(&#x27;+&#x27;+wheelValues[i],xx,yy,19,&#x27;#141832&#x27;,&#x27;center&#x27;,&#x27;700&#x27;)}
+  circle(x,y,24,&#x27;#342878&#x27;,&#x27;#f3eafc&#x27;,3);text(&#x27;★&#x27;,x,y,22,&#x27;#ffd773&#x27;);
+  c.beginPath();c.moveTo(165,6);c.lineTo(195,6);c.lineTo(180,39);c.closePath();c.fillStyle=&#x27;#fff2ac&#x27;;c.fill();c.strokeStyle=&#x27;#1d1b36&#x27;;c.lineWidth=2;c.stroke();
+ }
+ function runWheel(){
+  if(!begin())return;const s=state.wheel,n=wheelValues.length,step=Math.PI*2/n,idx=rand(n),from=s.angle,target=mod(-(idx+.5)*step,Math.PI*2),delta=mod(target-mod(from,Math.PI*2),Math.PI*2)+Math.PI*2*(4+rand(2));let prevSector=-1,start=0;s.hit=-1;result(&#x27;Spinning…&#x27;);
+  function frame(now){if(!start)start=now;const t=clamp((now-start)/ms(2600),0,1),ease=1-Math.pow(1-t,3.2);s.angle=from+delta*ease;const sector=Math.floor(mod(-s.angle,Math.PI*2)/step);if(sector!==prevSector){ping();prevSector=sector}drawWheel();if(t&lt;1)anim=requestAnimationFrame(frame);else{s.angle=mod(s.angle,Math.PI*2);s.hit=idx;drawWheel();award(wheelValues[idx])}}
+  anim=requestAnimationFrame(frame)
+ }
+ function drawShot(){
+  const s=state.shot;clear(&#x27;#2844b5&#x27;,&#x27;#17aac4&#x27;);
+  const wall=c.createLinearGradient(0,0,0,190);wall.addColorStop(0,&#x27;#317eca&#x27;);wall.addColorStop(1,&#x27;#34d1d7&#x27;);c.fillStyle=wall;c.fillRect(0,0,360,190);
+  for(let x=0;x&lt;360;x+=45)line(x,0,x,184,&#x27;rgba(255,255,255,.11)&#x27;,1);
+  for(let y=25;y&lt;185;y+=38)line(0,y,360,y,&#x27;rgba(255,255,255,.13)&#x27;,1);
+  const floor=c.createLinearGradient(0,190,0,302);floor.addColorStop(0,&#x27;#f6ba5c&#x27;);floor.addColorStop(1,&#x27;#e6873b&#x27;);c.fillStyle=floor;c.fillRect(0,190,360,112);
+  for(let y=200;y&lt;302;y+=18)line(0,y,360,y,&#x27;rgba(134,54,17,.30)&#x27;,1);
+  c.strokeStyle=&#x27;#fff1c4&#x27;;c.lineWidth=2;c.strokeRect(112,194,136,105);c.beginPath();c.arc(180,244,42,0,Math.PI*2);c.stroke();
+  const xs=[70,180,290],ys=[126,107,88],colors=[&#x27;#70e0b4&#x27;,&#x27;#85caff&#x27;,&#x27;#ffaaa1&#x27;];
+  xs.forEach((x,i)=&gt;{const y=ys[i],made=s.hit===i,missed=s.miss===i;
+   if(made||missed){roundRect(x-43,y-61,86,59,9,made?&#x27;rgba(92,250,172,.30)&#x27;:&#x27;rgba(255,104,104,.30)&#x27;,made?&#x27;#8ff7b0&#x27;:&#x27;#ffb4a3&#x27;)}
+   roundRect(x-37,y-53,74,44,6,s.hit===i?&#x27;#7bf4af&#x27;:missed?&#x27;#ffb4ad&#x27;:&#x27;#f4f9ff&#x27;,made?&#x27;#7bf4af&#x27;:missed?&#x27;#ff7777&#x27;:&#x27;#6893c2&#x27;);
+   roundRect(x-32,y-48,64,17,4,colors[i]);text(String(shotValues[i]+shotBonus[s.difficulty])+&#x27; pts&#x27;,x,y-40,13,&#x27;#172b4c&#x27;,&#x27;center&#x27;,&#x27;700&#x27;);text(&#x27;?&#x27; ,x,y-22,13,&#x27;#223d63&#x27;);
+   c.beginPath();c.ellipse(x,y,24,7,0,0,Math.PI*2);c.strokeStyle=s.hit===i?&#x27;#abffbf&#x27;:missed?&#x27;#ff6668&#x27;:&#x27;#fc8a37&#x27;;c.lineWidth=4;c.stroke();
+   for(let n=-3;n&lt;=3;n++){let xx=x+n*6;line(xx,y+3,x+n*3.8,y+26,&#x27;#edf8ff&#x27;,1)}line(x-13,y+26,x+13,y+26,&#x27;#edf8ff&#x27;,1);
+  });
+  s.trail.forEach((p,i)=&gt;{c.globalAlpha=(i+1)/s.trail.length*.42;circle(p.x,p.y,3.5,&#x27;#ffd476&#x27;);c.globalAlpha=1});
+  const b=s.ball;const ballShade=c.createRadialGradient(b.x-4,b.y-4,1,b.x,b.y,12);ballShade.addColorStop(0,&#x27;#ffc66a&#x27;);ballShade.addColorStop(1,&#x27;#e76f24&#x27;);circle(b.x,b.y,12,ballShade,&#x27;#ffe8b1&#x27;,1.3);
+  c.beginPath();c.arc(b.x,b.y,9,Math.PI*.64,Math.PI*1.64);c.strokeStyle=&#x27;#873d18&#x27;;c.lineWidth=1.2;c.stroke();line(b.x-10,b.y,b.x+10,b.y,&#x27;#873d18&#x27;,1.2);line(b.x,b.y-11,b.x,b.y+11,&#x27;#873d18&#x27;,1.2);
+ }
+ function nextShotResult(difficulty){
+  // A constrained random bag preserves the stated ratio in each complete 10-shot
+  // group at a difficulty and never permits more than 4 hits in a row there.
+  const bag=state.shot.bags[team][difficulty];
+  if(bag.h+bag.m===0){bag.h=Math.round(shotChance[difficulty]*10);bag.m=10-bag.h}
+  const cap=4,canHit=bag.h&gt;0&amp;&amp;bag.streak&lt;cap&amp;&amp;(bag.h-1&lt;=cap-(bag.streak+1)+cap*bag.m);
+  const canMiss=bag.m&gt;0&amp;&amp;bag.h&lt;=cap+cap*(bag.m-1);
+  const hit=canHit&amp;&amp;(!canMiss||Math.random()&lt;bag.h/(bag.h+bag.m));
+  if(hit){bag.h--;bag.streak++}else{bag.m--;bag.streak=0}
+  return hit;
+ }
+ function nextHoop(difficulty,hit){
+  const bucket=state.shot.hoopBags[team][difficulty],key=hit?&#x27;hit&#x27;:&#x27;miss&#x27;;
+  if(!bucket[key].length)bucket[key]=shuffle([0,1,2]);
+  return bucket[key].pop();
+ }
+ function runShot(){
+  if(!begin())return;
+  const s=state.shot,difficulty=s.difficulty,hit=nextShotResult(difficulty),idx=nextHoop(difficulty,hit);
+  s.lastTarget=idx;
+  const missType=hit?&#x27;hit&#x27;:Math.random()&lt;.55?&#x27;airball&#x27;:&#x27;rim&#x27;,xs=[70,180,290],ys=[126,107,88];
+  const dir=idx===0?-1:idx===2?1:Math.random()&lt;.5?-1:1;
+  const destX=xs[idx]+(hit?0:dir*24),destY=ys[idx],outsideX=dir&lt;0?-28:388;
+  s.hit=-1;s.miss=-1;s.lastOutcome=missType;s.trail=[];s.ball={x:180,y:258};tone(210,650,.23,.08);result(&#x27;Ball in the air…&#x27;);let start=0,contact=false;
+  const flight=ms(hit?1560:missType===&#x27;rim&#x27;?1880:1650),first=hit?.77:.56;
+  function frame(now){
+   if(!start)start=now;let t=clamp((now-start)/flight,0,1);
+   if(missType===&#x27;airball&#x27;){
+    if(idx===1){
+     // A centre-lane airball falls short and leaves the court at the bottom.
+     s.ball={x:180+dir*18*Math.sin(Math.PI*t),y:258+(H+27-258)*t-154*Math.sin(Math.PI*t)};
+    }else{
+     s.ball={x:180+(outsideX-180)*t,y:258+(185-258)*t-150*Math.sin(Math.PI*t)};
+    }
+    if(t&gt;=.60&amp;&amp;!contact){contact=true;result(idx===1?&#x27;Falls short!&#x27;:&#x27;Ball goes wide!&#x27;);tone(450,180,.2,.05)}
+   }else if(t&lt;first){
+    let u=t/first;s.ball={x:180+(destX-180)*u,y:258+(destY-258)*u-128*Math.sin(Math.PI*u)}
+   }else{
+    let u=(t-first)/(1-first);
+    if(!contact){contact=true;if(hit){s.hit=idx;tone(155,65,.14,.1);tone(800,1100,.1,.05,.06)}else{s.miss=idx;tone(285,120,.12,.1,0,&#x27;square&#x27;);result(&#x27;It hits the rim and bounces out!&#x27;)}}
+    if(hit)s.ball={x:destX,y:destY+45*u};
+    else s.ball={x:destX+(outsideX-destX)*u,y:destY+(268-destY)*u-78*Math.sin(Math.PI*u)};
+   }
+   if(!reduce){s.trail.push({...s.ball});if(s.trail.length&gt;12)s.trail.shift()}
+   drawShot();if(t&lt;1)anim=requestAnimationFrame(frame);
+   else award(hit?shotValues[idx]+shotBonus[difficulty]:0,missType===&#x27;rim&#x27;?&#x27;🏀 RIM OUT!&#x27;:&#x27;🏀 AIRBALL!&#x27;);
+  }anim=requestAnimationFrame(frame);
+ }
+ const pips={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+ function die(x,y,face,rot,which){c.save();c.translate(x,y);c.rotate(rot);roundRect(-46,-46,92,92,17,which?&#x27;#8b51df&#x27;:&#x27;#15a2bb&#x27;,which?&#x27;#e7c6ff&#x27;:&#x27;#9cfbff&#x27;);roundRect(-42,-42,84,84,14,which?&#x27;#c3a0ff&#x27;:&#x27;#7cf5ef&#x27;);pips[face].forEach(([a,b])=&gt;circle(a*24,b*24,7,&#x27;#243b59&#x27;));c.restore()}
+ function drawDice(){let s=state.dice;clear(&#x27;#1394a3&#x27;,&#x27;#6540b5&#x27;);roundRect(16,16,328,270,18,&#x27;#284576&#x27;,&#x27;#7bceeb&#x27;);
+  text(&#x27;LUCKY DICE&#x27;,180,43,18,&#x27;#f9dc89&#x27;,&#x27;center&#x27;,&#x27;700&#x27;);const wobble=s.rolling?Math.sin(s.phase||0)*.18:0;die(113,145,s.faces[0],wobble,0);die(247,145,s.faces[1],-wobble,1);let v=s.faces[0]+s.faces[1],isDouble=s.faces[0]===s.faces[1],pts=(v-1)*10+(isDouble?20:0);text(s.rolling?&#x27;Rolling…&#x27;:!s.hasRoll?&#x27;Ready to roll!&#x27;:pts+&#x27; pts&#x27;+(isDouble?&#x27; · DOUBLE +20!&#x27;:&#x27;&#x27;),180,253,17,&#x27;#f1e7ff&#x27;);
+ }
+ function runDice(){if(!begin())return;let s=state.dice,start=0,last=-1,final=[1+rand(6),1+rand(6)];s.rolling=true;result(&#x27;Rolling the dice…&#x27;);
+  function frame(now){if(!start)start=now;let t=clamp((now-start)/ms(1140),0,1),n=Math.floor(t*15);s.phase=t*50;if(n!==last){last=n;s.faces=[1+rand(6),1+rand(6)];tone(230+rand(460),120,.045,.045)}drawDice();if(t&lt;1)anim=requestAnimationFrame(frame);else{s.rolling=false;s.faces=final;s.hasRoll=true;drawDice();const points=(final[0]+final[1]-1)*10+(final[0]===final[1]?20:0);award(points)}}
+  anim=requestAnimationFrame(frame)
+ }
+ const treasureEmojis=[&#x27;🌴&#x27;,&#x27;⛰️&#x27;,&#x27;⚓&#x27;,&#x27;🌺&#x27;,&#x27;🗿&#x27;,&#x27;🌊&#x27;,&#x27;🦜&#x27;,&#x27;🏝️&#x27;,&#x27;🧭&#x27;];
+ // All 4x4 layouts containing exactly two bombs in every row and every column.
+ const minePatterns=(()=&gt;{
+  const choices=[3,5,6,9,10,12],out=[];
+  for(const a of choices)for(const b of choices)for(const d of choices)for(const e of choices){
+   const rows=[a,b,d,e];
+   if([0,1,2,3].every(col=&gt;rows.reduce((n,r)=&gt;n+((r&gt;&gt;col)&amp;1),0)===2))out.push(rows);
+  }
+  return out;
+ })();
+ function nextMineLayout(){
+  const s=state.mine;
+  if(!s.layoutBag.length){
+   s.layoutBag=shuffle(minePatterns);
+   const lastIdx=s.layoutBag.length-1;
+   if(s.layoutBag[lastIdx].join(&#x27;,&#x27;)===s.lastLayout&amp;&amp;lastIdx&gt;0)[s.layoutBag[lastIdx],s.layoutBag[0]]=[s.layoutBag[0],s.layoutBag[lastIdx]];
+  }
+  const rows=s.layoutBag.pop();s.lastLayout=rows.join(&#x27;,&#x27;);return rows;
+ }
+ function freshTiles(kind){
+  const s=state[kind];
+  if(kind===&#x27;mine&#x27;){
+   const rows=nextMineLayout(),rewards=shuffle([70,90,100,110,120,130,140,150]);
+   s.values=Array.from({length:16},(_,i)=&gt;((rows[Math.floor(i/4)]&gt;&gt;(i%4))&amp;1)?&#x27;bomb&#x27;:rewards.pop());
+   s.opened=Array(16).fill(false);return;
+  }
+  const pool=kind===&#x27;box&#x27;?[40,60,90,110,130,150,-10,-20,&#x27;swap&#x27;]:[30,60,90,120,130,150,-10,-20,&#x27;rock&#x27;];
+  s.values=shuffle(pool);s.opened=Array(pool.length).fill(false);
+ }
+ function rewardKind(v){return v===&#x27;swap&#x27;?&#x27;swap&#x27;:v===&#x27;rock&#x27;?&#x27;rock&#x27;:v===&#x27;bomb&#x27;?&#x27;bomb&#x27;:v&lt;0?&#x27;minus&#x27;:&#x27;plus&#x27;}
+ function tileLabel(v){return v===&#x27;swap&#x27;?&#x27;SWAP&#x27;:v===&#x27;rock&#x27;?&#x27;ROCK · 0&#x27;:v===&#x27;bomb&#x27;?&#x27;BOMB · 0&#x27;:v&lt;0?&#x27;−&#x27;+Math.abs(v):&#x27;+&#x27;+v}
+ function tileIcon(kind,v){return v===&#x27;swap&#x27;?&#x27;🔄&#x27;:v===&#x27;rock&#x27;?&#x27;🪨&#x27;:v===&#x27;bomb&#x27;?&#x27;💥&#x27;:v&lt;0?&#x27;💣&#x27;:kind===&#x27;mine&#x27;?&#x27;⭐&#x27;:kind===&#x27;box&#x27;?&#x27;🎊&#x27;:&#x27;💰&#x27;}
+ function tileGrid(kind){
+  const s=state[kind],grid=get(&#x27;ar-grid&#x27;);grid.replaceChildren();grid.classList.toggle(&#x27;ar-map&#x27;,kind===&#x27;treasure&#x27;);grid.classList.toggle(&#x27;ar-mine&#x27;,kind===&#x27;mine&#x27;);
+  for(let i=0;i&lt;s.values.length;i++){
+   const btn=document.createElement(&#x27;button&#x27;);btn.type=&#x27;button&#x27;;btn.className=&#x27;ar-tile cursor-interaction&#x27;;btn.dataset.open=String(s.opened[i]);btn.dataset.kind=s.opened[i]?rewardKind(s.values[i]):&#x27;&#x27;;btn.disabled=s.opened[i]||busy;
+   const icon=document.createElement(&#x27;span&#x27;);icon.className=&#x27;emoji&#x27;;icon.textContent=s.opened[i]?tileIcon(kind,s.values[i]):kind===&#x27;box&#x27;?&#x27;🎁&#x27;:kind===&#x27;mine&#x27;?&#x27;?&#x27;:treasureEmojis[i];
+   const label=document.createElement(&#x27;span&#x27;);label.className=&#x27;num&#x27;;label.textContent=s.opened[i]?tileLabel(s.values[i]):(kind===&#x27;box&#x27;?&#x27;Box &#x27;:kind===&#x27;mine&#x27;?&#x27;Tile &#x27;:&#x27;Spot &#x27;)+(i+1);btn.appendChild(icon);btn.appendChild(label);
+   btn.setAttribute(&#x27;aria-label&#x27;,s.opened[i]?&#x27;Opened reward &#x27;+tileLabel(s.values[i]):(kind===&#x27;box&#x27;?&#x27;Open box &#x27;:kind===&#x27;mine&#x27;?&#x27;Reveal minefield tile &#x27;:&#x27;Search spot &#x27;)+(i+1));
+   btn.addEventListener(&#x27;click&#x27;,()=&gt;{
+    if(s.opened[i]||!begin())return;s.opened[i]=true;btn.dataset.open=&#x27;true&#x27;;btn.dataset.kind=rewardKind(s.values[i]);icon.textContent=tileIcon(kind,s.values[i]);label.textContent=tileLabel(s.values[i]);btn.setAttribute(&#x27;aria-label&#x27;,&#x27;Opened reward &#x27;+tileLabel(s.values[i]));
+    tone(280,850,.25,.09);result(kind===&#x27;box&#x27;?&#x27;Opening the box…&#x27;:kind===&#x27;mine&#x27;?&#x27;Revealing the tile…&#x27;:&#x27;Digging for treasure…&#x27;);
+    const token=playId;setTimeout(()=&gt;{if(token===playId&amp;&amp;busy)applyTileReward(s.values[i])},ms(300))
+   });
+   grid.appendChild(btn);buttons.push(btn);
+  }
+ }
+ function render(){
+  cancelBallLanding();root.setAttribute(&#x27;data-mode&#x27;,mode);buttons.length=0;get(&#x27;ar-top&#x27;).replaceChildren();get(&#x27;ar-actions&#x27;).replaceChildren();get(&#x27;ar-grid&#x27;).hidden=![&#x27;box&#x27;,&#x27;treasure&#x27;,&#x27;mine&#x27;].includes(mode);canvas.hidden=[&#x27;box&#x27;,&#x27;treasure&#x27;,&#x27;mine&#x27;].includes(mode);
+  const g=games.find(g=&gt;g[0]===mode);get(&#x27;ar-title&#x27;).textContent=g[1]+&#x27; &#x27;+g[3];get(&#x27;ar-reward&#x27;).classList.remove(&#x27;show&#x27;);get(&#x27;ar-confetti&#x27;).replaceChildren();
+  const top=get(&#x27;ar-top&#x27;),actions=get(&#x27;ar-actions&#x27;);
+  if(mode===&#x27;ball&#x27;){const s=state.ball;const wrap=document.createElement(&#x27;div&#x27;);wrap.className=&#x27;ar-choices&#x27;;top.appendChild(wrap);let picks=choose([&#x27;1&#x27;,&#x27;2&#x27;,&#x27;3&#x27;,&#x27;4&#x27;,&#x27;5&#x27;],s.selected,i=&gt;{s.selected=i;picks.forEach((b,j)=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));resetBallPreview()},wrap);makeBtn(&#x27;🏓 Drop the ball!&#x27;,runBall,actions,true);const slow=makeBtn(s.slow?&#x27;Slow motion: ON&#x27;:&#x27;Slow motion: OFF&#x27;,()=&gt;{s.slow=!s.slow;slow.textContent=s.slow?&#x27;Slow motion: ON&#x27;:&#x27;Slow motion: OFF&#x27;},actions);if(s.hit&lt;0)resetBallPreview();else drawBall();result(&#x27;Choose a drop point. Nine unique scores reshuffle every drop. Red slots deduct points.&#x27;);
+  }else if([&#x27;box&#x27;,&#x27;treasure&#x27;,&#x27;mine&#x27;].includes(mode)){const s=state[mode];if(!s.values.length)freshTiles(mode);tileGrid(mode);makeBtn(mode===&#x27;box&#x27;?&#x27;Shuffle boxes&#x27;:mode===&#x27;mine&#x27;?&#x27;↻ Retry — New layout&#x27;:&#x27;New treasure map&#x27;,()=&gt;{if(busy)return;audioReady();clickSound();freshTiles(mode);render()},actions);result(mode===&#x27;box&#x27;?&#x27;Choose a box: bonus, penalty, or swap scores.&#x27;:mode===&#x27;mine&#x27;?&#x27;⭐ 8 safe stars · 💣 8 hidden bombs · Miss turn if you hit a bomb&#x27;:&#x27;Choose a spot: treasure, rock, or hidden penalty.&#x27;);
+  }else if(mode===&#x27;wheel&#x27;){drawWheel();makeBtn(&#x27;🎡 Spin the wheel!&#x27;,runWheel,actions,true);result(&#x27;Spin to win a random reward.&#x27;);
+  }else if(mode===&#x27;shot&#x27;){const s=state.shot;let picks=choose([&#x27;Easy · 80% · +0&#x27;,&#x27;Medium · 70% · +10&#x27;,&#x27;Hard · 60% · +20&#x27;],s.difficulty,i=&gt;{s.difficulty=i;s.hit=-1;s.miss=-1;s.ball={x:180,y:258};s.trail=[];picks.forEach((b,j)=&gt;b.setAttribute(&#x27;aria-pressed&#x27;,String(i===j)));drawShot()},top);top.className=&#x27;ar-difficulty&#x27;;drawShot();makeBtn(&#x27;🏀 Shoot!&#x27;,()=&gt;{s.ball={x:180,y:258};runShot()},actions,true);result(&#x27;Random hoop · Each team has its own hit/miss distribution.&#x27;);
+  }else{drawDice();makeBtn(&#x27;🎲 Roll both dice!&#x27;,runDice,actions,true);result(&#x27;Score = (dice total − 1) × 10. Doubles add 20 bonus points.&#x27;)}
+  sync();
+ }
+ games.forEach((g,i)=&gt;{const b=document.createElement(&#x27;button&#x27;);b.type=&#x27;button&#x27;;b.className=&#x27;btn ar-mode&#x27;;b.setAttribute(&#x27;data-game&#x27;,g[0]);b.textContent=g[1]+&#x27; &#x27;+g[2];b.addEventListener(&#x27;click&#x27;,()=&gt;{if(busy)return;audioReady();clickSound();mode=g[0];get(&#x27;ar-top&#x27;).className=&#x27;&#x27;;render()});get(&#x27;ar-nav&#x27;).appendChild(b);nav.push(b)});
+ [get(&#x27;ar-pick-a&#x27;),get(&#x27;ar-pick-b&#x27;)].forEach((b,i)=&gt;b.addEventListener(&#x27;click&#x27;,()=&gt;{
+  if(busy)return;team=i;audioReady();clickSound();if(mode===&#x27;ball&#x27;&amp;&amp;state.ball.hit&lt;0)resetBallPreview();sync();
+ }));
+ document.addEventListener(&#x27;keydown&#x27;,e=&gt;{if(e.key===&#x27;Escape&#x27;&amp;&amp;!busy&amp;&amp;window.parent!==window){e.preventDefault();window.parent.postMessage({type:&#x27;u6-reward-close&#x27;},&#x27;*&#x27;)}});
+ get(&#x27;ar-sound&#x27;).addEventListener(&#x27;change&#x27;,()=&gt;{if(get(&#x27;ar-sound&#x27;).checked){audioReady();clickSound()}});
+ get(&#x27;ar-reset&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(busy)return;if(!resetArmed){resetArmed=true;get(&#x27;ar-reset&#x27;).textContent=&#x27;Confirm reset&#x27;;get(&#x27;ar-reset&#x27;).dataset.armed=&#x27;true&#x27;;resetTimer=setTimeout(disarmReset,5000);return}disarmReset();cancelAnimationFrame(anim);playId++;scores.fill(0);roundNo=0;history.length=0;team=0;get(&#x27;ar-a&#x27;).textContent=&#x27;0&#x27;;get(&#x27;ar-b&#x27;).textContent=&#x27;0&#x27;;freshTiles(&#x27;box&#x27;);freshTiles(&#x27;treasure&#x27;);freshTiles(&#x27;mine&#x27;);randomBallSlots();state.ball.hit=-1;state.ball.b=null;state.wheel.angle=0;state.wheel.hit=-1;state.shot.hit=-1;state.shot.miss=-1;state.shot.ball={x:180,y:258};state.shot.trail=[];state.shot.bags=shotBags();state.shot.hoopBags=hoopBags();state.shot.lastTarget=null;state.shot.lastOutcome=null;state.dice.faces=[1,1];state.dice.hasRoll=false;render();renderHistory()});
+ window.addEventListener(&#x27;message&#x27;,e=&gt;{
+  if(e.source!==window.parent||!e.data||e.data.type!==&#x27;u6-select-game&#x27;)return;
+  const requested=e.data.mode;
+  if(busy||!games.some(g=&gt;g[0]===requested))return;
+  if(mode!==requested){mode=requested;get(&#x27;ar-top&#x27;).className=&#x27;&#x27;;render()}else sync();
+ });
+ freshTiles(&#x27;box&#x27;);freshTiles(&#x27;treasure&#x27;);freshTiles(&#x27;mine&#x27;);randomBallSlots();render();renderHistory();
+})();
+&lt;/script&gt;
+&lt;/div&gt;
+&lt;/body&gt;&lt;/html&gt;"></iframe>
+ </div>
+</dialog>
+<script id="u6-reward-bridge">
+(()=>{
+ const dialog=document.getElementById('u6-reward-dialog'),frame=document.getElementById('u6-reward-frame');
+ const launchBtn=document.getElementById('u6-reward-launch'),closeBtn=document.getElementById('u6-reward-close'),menu=document.getElementById('u6-games-menu');
+ let busy=false,previousFocus=null,previousOverflow='',pendingMode=null;
+ const sendMode=()=>{if(pendingMode&&frame.contentWindow)frame.contentWindow.postMessage({type:'u6-select-game',mode:pendingMode},'*')};
+ function launch(mode){
+  if(dialog.open)return;
+  previousFocus=mode?menu.querySelector('summary'):launchBtn;
+  menu.open=false;
+  previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';
+  try{window.speechSynthesis?.cancel()}catch(e){}
+  try{dialog.showModal()}catch(e){dialog.setAttribute('open','')}
+  closeBtn.focus();
+  if(mode){pendingMode=mode;sendMode()}
+ }
+ function restore(){
+  document.body.style.overflow=previousOverflow;
+  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+ }
+ function close(){
+  if(busy||!dialog.open)return;
+  if(typeof dialog.close==='function')dialog.close();
+  else {dialog.removeAttribute('open');restore()}
+ }
+ launchBtn.addEventListener('click',()=>launch());
+ menu.querySelectorAll('[data-u6-reward-game]').forEach(b=>b.addEventListener('click',()=>launch(b.dataset.u6RewardGame)));
+ document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();menu.open=false;menu.querySelector('summary').focus()}});
+ closeBtn.addEventListener('click',close);
+ dialog.addEventListener('close',restore);
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ frame.addEventListener('load',sendMode);
+ window.addEventListener('message',e=>{
+  if(e.source!==frame.contentWindow||!e.data)return;
+  if(e.data.type==='u6-reward-status'){
+   busy=!!e.data.busy;closeBtn.disabled=busy;closeBtn.textContent=busy?'Playing…':'← Return to lesson';
+   if(pendingMode===e.data.mode)pendingMode=null;
+   else if(pendingMode&&!busy)sendMode();
+  }else if(e.data.type==='u6-reward-close')close();
+ });
+})();
+</script>
+
+</body>
+</html>
